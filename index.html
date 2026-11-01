@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайты через ИИ — курс о сайтах, которые не палятся</title>
+<meta name="description" content="Нейросеть собирает сайты по одному шаблону, и клиент видит это за долю секунды. Курс о том, как чистить за ней руками: 8 модулей, 5 инструментов, файлы правил для твоей нейросети.">
+<meta property="og:title" content="Сайты через ИИ">
+<meta property="og:description" content="Курс о том, как собирать сайты нейросетью так, чтобы их не отличали от дизайнерских.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="theme-color" content="#F2F1ED">
+<script>document.documentElement.className="js";</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110F'/%3E%3Crect x='4' y='4' width='11' height='24' fill='%23E8171F'/%3E%3Crect x='18' y='4' width='10' height='10' fill='%23F2F1ED'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Unb";src:url("font/unbounded-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Unb";src:url("font/unbounded-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Unb";src:url("font/unbounded-800.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Mnr";src:url("font/manrope-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mnr";src:url("font/manrope-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Mnr";src:url("font/manrope-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Mnr";src:url("font/manrope-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Jbm";src:url("font/jbmono-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jbm";src:url("font/jbmono-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --paper:#F2F1ED;
+  --paper-2:#E9E7E1;
+  --ink:#12110F;
+  --ink-2:#3A3833;
+  --mut:#77736B;
+  --dim:#A29D94;
+  --line:#DAD6CD;
+  --red:#E8171F;
+  --red-d:#C0121A;
+  --d:"Unb",Impact,sans-serif;
+  --b:"Mnr",-apple-system,Segoe UI,Roboto,sans-serif;
+  --m:"Jbm",ui-monospace,Consolas,monospace;
+  --pad:clamp(20px,4.2vw,54px);
+  --maxw:1360px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--b);font-size:17px;line-height:1.6;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.sec{padding:clamp(76px,10vw,164px) 0;position:relative}
+.dark{background:var(--ink);color:#F2F1ED}
+.dark .mono{color:#8B867D}
+
+h1,h2,h3{font-family:var(--d);font-weight:800;letter-spacing:-.045em;line-height:.92}
+h1{font-size:clamp(28px,3.9vw,54px)}
+h2{font-size:clamp(24px,3vw,40px)}
+h3{font-size:clamp(18px,1.75vw,22px);font-weight:700;letter-spacing:-.035em;line-height:1.14}
+h4{font-family:var(--b);font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.32}
+.mono{font-family:var(--m);font-size:11.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.lede{font-size:clamp(17px,1.45vw,20px);line-height:1.55;color:var(--ink-2);max-width:33em}
+.dark .lede{color:#BEB9B0}
+.note{font-size:15px;line-height:1.6;color:var(--mut)}
+
+.rule{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:clamp(30px,4vw,54px)}
+.dark .rule{border-color:#33312D}
+.rule .mono{white-space:nowrap}
+.rule .ln{flex:1 1 auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  padding:17px 30px;border:1.5px solid transparent;font-family:var(--b);
+  font-size:15.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;transition:.18s ease;white-space:nowrap}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-d)}
+.btn-ln{border-color:var(--ink);color:var(--ink)}
+.btn-ln:hover{background:var(--ink);color:var(--paper)}
+.dark .btn-ln{border-color:#4A4740;color:#F2F1ED}
+.dark .btn-ln:hover{background:#F2F1ED;color:var(--ink)}
+.btn-sm{padding:11px 19px;font-size:14px}
+
+.nav{position:sticky;top:0;z-index:80;background:rgba(242,241,237,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:26px;height:66px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mk{width:26px;height:26px;flex:none}
+.brand b{font-family:var(--d);font-size:14.5px;font-weight:700;letter-spacing:-.04em;line-height:1.15;display:block}
+.brand i{font-style:normal;font-family:var(--m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.nav-l{display:flex;gap:26px;margin-left:auto;font-family:var(--m);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.nav-l a:hover{color:var(--ink)}
+
+.hero{padding:clamp(46px,6vw,86px) 0 0}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);align-items:end}
+.hero h1{margin:22px 0 26px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:34px}
+.hero-note{margin-top:20px;font-size:14px;color:var(--mut)}
+.hero-vid{position:relative;border:1px solid var(--line);background:var(--ink);overflow:hidden}
+.hero-vid video,.hero-vid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:68% center;display:block}
+.hero-vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;
+  background:linear-gradient(transparent,rgba(10,9,8,.92));color:#DCD8D0;font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(40px,5vw,76px)}
+.facts>div{padding:26px 22px 30px 0;border-right:1px solid var(--line);min-width:0}
+.facts>div:last-child{border-right:0}
+.facts b{display:block;font-family:var(--d);font-size:clamp(30px,3.3vw,44px);font-weight:800;letter-spacing:-.06em;line-height:1}
+.facts b.r{color:var(--red)}
+.facts i{display:block;font-style:normal;font-size:13.5px;color:var(--mut);margin-top:11px;line-height:1.4}
+
+.head{max-width:44em}
+.head h2{margin-bottom:20px}
+.head p{color:var(--mut);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:36em}
+.dark .head p{color:#9C978F}
+.head-sp{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 56px;max-width:none}
+.head-sp .t{flex:1 1 620px;min-width:0}
+.head-sp .t h2{margin-bottom:0}
+.head-sp p{flex:0 1 400px}
+
+/* ============ COMPARE ============ */
+.cmp{position:relative;border:1px solid var(--ink);background:#fff;overflow:hidden;touch-action:pan-y;user-select:none;cursor:col-resize}
+.cmp-stage{position:relative;aspect-ratio:16/10}
+.cmp-l{position:absolute;inset:0;overflow:hidden}
+.cmp-top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp-hd{position:absolute;top:0;bottom:0;width:2px;background:var(--red);left:var(--x,50%);z-index:6;pointer-events:none}
+.cmp-kn{position:absolute;top:50%;left:var(--x,50%);transform:translate(-50%,-50%);z-index:7;
+  width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;
+  box-shadow:0 8px 26px -8px rgba(232,23,31,.8);cursor:col-resize}
+.cmp-kn svg{width:22px;height:22px}
+.cmp-tag{position:absolute;top:14px;z-index:8;font-family:var(--m);font-size:10.5px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:6px 11px;background:rgba(18,17,15,.9);color:#fff;pointer-events:none}
+.cmp-tag.l{left:14px}
+.cmp-tag.r{right:14px;background:var(--red)}
+.cmp-hint{display:flex;align-items:center;gap:10px;margin-top:14px}
+.cmp-hint svg{width:17px;height:17px;color:var(--red);flex:none}
+
+/* мини-сайт: одна геометрия, две подачи */
+.ms{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;
+  font-family:var(--b);container-type:inline-size}
+.ms-bar{display:flex;align-items:center;gap:14px;padding:2.5% 4%;border-bottom:1px solid #E7E7E7;flex:none}
+.ms-lg{font-weight:800;font-size:2.6cqw;letter-spacing:-.03em}
+.ms-nv{display:flex;gap:2.4cqw;margin-left:auto;font-size:1.85cqw;color:#7A7A7A}
+.ms-cta{font-size:1.8cqw;font-weight:700;padding:1.1cqw 2.2cqw;color:#fff}
+.ms-hero{flex:1 1 auto;padding:3% 4%;display:flex;flex-direction:column;justify-content:center;gap:1.6cqw;min-height:0}
+.ms-eye{font-size:1.5cqw;font-weight:600}
+.ms-h{font-weight:800;font-size:4.35cqw}
+.ms-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:1cqw;font-size:1.85cqw;font-weight:700;padding:1.2cqw 2.4cqw;color:#fff}
+.ms-btn svg{width:1.9cqw;height:1.9cqw}
+.ms-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw;padding:0 4% 2.8%;flex:none}
+.ms-c{padding:1.6cqw 1.8cqw;font-size:1.7cqw;font-weight:700;min-width:0}
+.ms-c span{display:block;font-weight:400;font-size:1.5cqw;color:#8C8C8C;margin-top:.5cqw;line-height:1.35}
+.ms-st{display:flex;gap:3.4cqw;padding:0 4% 2.8%;font-size:1.5cqw;color:#6E6E6E;flex:none}
+.ms-st b{font-weight:800;color:#111;font-size:2.3cqw;display:block;letter-spacing:-.03em;margin-bottom:.2cqw}
+
+/* мелкий контейнер (телефон): поднимаем кегли, иначе макет нечитаем */
+@container (max-width:640px){
+  .ms-bar{padding:3.4% 4.5%}
+  .ms-lg{font-size:3.6cqw}
+  .ms-nv{display:none}
+  .ms-cta{font-size:2.7cqw;padding:1.6cqw 3cqw}
+  .ms-hero{padding:4% 4.5%;gap:2.6cqw}
+  .ms-eye{font-size:2.4cqw}
+  .ms.good .ms-eye{font-size:2.4cqw}
+  .ms.bad .ms-eye{font-size:2.2cqw;letter-spacing:.3em}
+  .ms-h{font-size:6.4cqw}
+  .ms-btn{font-size:2.9cqw;padding:1.9cqw 3.4cqw}
+  .ms-btn svg{width:2.8cqw;height:2.8cqw}
+  .ms-row{padding:0 4.5% 3.4%;gap:2cqw}
+  .ms-c{padding:2.4cqw 2.4cqw;font-size:2.5cqw}
+  .ms-c span{font-size:2.1cqw}
+  .ms-st{padding:0 4.5% 3.6%;font-size:2.1cqw;gap:4.4cqw}
+  .ms-st b{font-size:3.6cqw}
+}
+
+.ms.bad .ms-cta{background:#7C3AED;border-radius:99px}
+.ms.bad .ms-hero{background:linear-gradient(135deg,#7C3AED,#2563EB);color:#fff}
+.ms.bad .ms-eye{letter-spacing:.42em;text-transform:uppercase;opacity:.85;font-size:1.35cqw}
+.ms.bad .ms-h{line-height:1;letter-spacing:0}
+.ms.bad .ms-btn{background:#fff;color:#2563EB;border-radius:99px}
+.ms.bad .ms-c{background:#F4F4F4;border:1px solid #D8D8D8;border-left:.55cqw solid #7C3AED;
+  box-shadow:0 .4cqw .8cqw rgba(0,0,0,.2);border-radius:.9cqw}
+.ms.bad .ms-st b{color:#7C3AED}
+
+.ms.good .ms-cta{background:var(--red)}
+.ms.good .ms-hero{background:#12110F;color:#F2F1ED;border-top:.42cqw solid var(--red)}
+.ms.good .ms-eye{font-size:1.45cqw;color:#FF6A70;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.ms.good .ms-h{line-height:.88;letter-spacing:-.045em;font-family:var(--d)}
+.ms.good .ms-btn{background:var(--red);color:#fff}
+.ms.good .ms-c{background:#FAFAF8;border:1px solid #E6E4DE}
+.ms.good .ms-st b{color:#111}
+
+/* ============ GAME ============ */
+.game{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,2.6vw,36px);align-items:start}
+.game-stage{position:relative;border:1px solid var(--ink);overflow:hidden;background:#fff}
+.game-ar{aspect-ratio:16/10;position:relative}
+.hot{position:absolute;z-index:5;border:2px dashed transparent;cursor:pointer;transition:.15s;background:transparent}
+.hot:hover{border-color:rgba(232,23,31,.6);background:rgba(232,23,31,.1)}
+.hot.got{border:2px solid var(--red);background:rgba(232,23,31,.15);cursor:default}
+.hot .pin{position:absolute;top:-11px;left:-11px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;
+  display:none;place-items:center;font-family:var(--m);font-size:11px;font-weight:700}
+.hot.got .pin{display:grid}
+.game-side{border:1px solid var(--line);background:#fff;padding:24px 24px 26px}
+.game-score{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+.game-score b{font-family:var(--d);font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.game-list{display:grid;gap:9px;list-style:none}
+.game-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:11px;font-size:14.5px;color:var(--dim);line-height:1.45;align-items:start}
+.game-list li .bx{width:20px;height:20px;border:1px solid var(--line);display:grid;place-items:center;margin-top:1px}
+.game-list li .bx svg{width:11px;height:11px;color:#fff;opacity:0}
+.game-list li.got{color:var(--ink)}
+.game-list li.got .bx{background:var(--red);border-color:var(--red)}
+.game-list li.got .bx svg{opacity:1}
+.game-done{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:none}
+.game-done.on{display:block}
+.game-done p{font-size:14.5px;color:var(--mut);line-height:1.55;margin-bottom:16px}
+
+/* ============ SIGNS ============ */
+.signs-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(26px,4vw,72px);align-items:start}
+.signs-sticky{position:sticky;top:104px}
+.signs-sticky h2{font-size:clamp(22px,2.6vw,34px)}
+.signs{border-top:1px solid var(--line)}
+.sign{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;align-items:baseline;
+  padding:19px 0;border-bottom:1px solid var(--line)}
+.sign .n{font-family:var(--m);font-size:12px;color:var(--dim)}
+.sign b{font-size:17.5px;font-weight:700;letter-spacing:-.02em}
+.sign .lk{font-family:var(--m);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.sign.open .lk{color:var(--red)}
+
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);padding:32px 30px 34px;min-width:0}
+.card .ic{width:26px;height:26px;color:var(--red);margin-bottom:22px}
+.card .ic svg{width:26px;height:26px}
+.card h3{margin-bottom:11px}
+.card p{font-size:15.5px;color:var(--mut);line-height:1.6}
+
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.shot{border:1px solid var(--line);background:#fff;overflow:hidden}
+.shot img{width:100%;aspect-ratio:1100/618;object-fit:cover}
+.shot .cp{padding:14px 15px 16px}
+.shot .cp b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.shot .cp i{font-style:normal;font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.mod{background:var(--paper);padding:24px 22px 26px;min-width:0}
+.mod .n{font-family:var(--m);font-size:10.5px;letter-spacing:.09em;color:var(--dim)}
+.mod h4{margin:12px 0 8px;font-size:16px}
+.mod p{font-size:14px;color:var(--mut);line-height:1.5}
+.mod.hot{background:var(--ink);color:#F2F1ED}
+.mod.hot .n{color:var(--red)}
+.mod.hot p{color:#A6A199}
+
+.files{display:grid;gap:12px}
+.file{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:20px;align-items:center;
+  background:#fff;border:1px solid var(--line);padding:24px 26px;transition:.18s}
+a.file:hover{border-color:var(--red)}
+.file .n{width:46px;height:46px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--d);font-weight:700;font-size:14px}
+.file.lock .n{background:var(--paper-2);color:var(--dim)}
+.file .n svg{width:19px;height:19px}
+.file .t{font-size:15px;line-height:1.55;color:var(--mut);min-width:0}
+.file .t b{display:block;font-size:17.5px;font-weight:700;color:var(--ink);letter-spacing:-.025em;margin-bottom:5px}
+.file .act{display:flex;align-items:center;gap:9px;font-family:var(--m);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+a.file:hover .act{color:var(--red)}
+.file .act svg{width:18px;height:18px}
+
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(26px,4vw,64px);align-items:start}
+.tool{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+.tool:first-of-type{border-top:1px solid var(--line)}
+.tool .n{width:44px;height:44px;background:#fff;border:1px solid var(--line);color:var(--red);display:grid;place-items:center;font-family:var(--d);font-weight:700;font-size:13px}
+.tool b{display:block;font-size:16.5px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.tool span{font-size:15px;color:var(--mut);line-height:1.55}
+.tools-pic{display:grid;gap:12px}
+.tools-pic img{width:100%;border:1px solid var(--line)}
+
+/* ---- автор ---- */
+.auth{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(26px,4vw,72px);align-items:start}
+.auth-ph{position:relative;border:1px solid var(--line);background:var(--ink);overflow:hidden}
+.auth-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:68% center;display:block}
+.auth-ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;
+  background:linear-gradient(transparent,rgba(10,9,8,.92));color:#DCD8D0;
+  font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase}
+.auth q{display:block;font-family:var(--d);font-weight:700;font-size:clamp(19px,2vw,26px);
+  line-height:1.18;letter-spacing:-.035em;quotes:none;margin-bottom:26px}
+.auth-l{display:grid;gap:0;border-top:1px solid var(--line);margin-top:28px}
+.auth-l div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:baseline;
+  padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.auth-l div span{color:var(--mut)}
+.auth-l div b{font-family:var(--m);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px}
+.plan{background:#fff;border:1px solid var(--line);padding:36px 34px 38px;display:flex;flex-direction:column}
+.plan.pick{border:1.5px solid var(--red)}
+.plan h3{margin-bottom:10px}
+.plan .cond{font-family:var(--m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.plan .pr{font-family:var(--d);font-size:clamp(33px,4vw,48px);font-weight:800;letter-spacing:-.055em;line-height:1;margin:26px 0 0}
+.plan ul{list-style:none;margin:28px 0 32px;display:grid;gap:13px}
+.plan li{display:grid;grid-template-columns:19px minmax(0,1fr);gap:12px;font-size:15.5px;color:var(--mut);line-height:1.5}
+.plan li svg{width:19px;height:19px;color:var(--red);margin-top:2px}
+.plan .btn{margin-top:auto;width:100%}
+
+.nope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 52px}
+.nope-i{display:grid;grid-template-columns:22px minmax(0,1fr);gap:15px;align-items:start}
+.nope-i svg{width:22px;height:22px;color:var(--dim);margin-top:2px}
+.nope-i b{display:block;font-size:16.5px;font-weight:700;margin-bottom:5px;letter-spacing:-.02em}
+.nope-i span{font-size:15px;color:var(--mut);line-height:1.55}
+
+.faq{max-width:900px;border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;text-align:left;cursor:pointer;padding:26px 50px 26px 0;position:relative;
+  font-family:var(--b);font-size:clamp(16.5px,1.6vw,19px);font-weight:700;letter-spacing:-.025em;line-height:1.35}
+.q button:hover{color:var(--red)}
+.q .ch{position:absolute;right:0;top:50%;transform:translateY(-50%);transition:.25s;color:var(--dim)}
+.q .ch svg{width:19px;height:19px;display:block}
+.q.open .ch{transform:translateY(-50%) rotate(180deg);color:var(--red)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.q.open .a{max-height:560px}
+.q .a p{padding:0 46px 28px 0;color:var(--mut);font-size:16px;line-height:1.65}
+
+.stamp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center}
+.stamp-box{border:1px solid #33312D;padding:30px 32px}
+.stamp-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #26241F;font-size:14.5px}
+.stamp-row:last-child{border-bottom:0}
+.stamp-row span{color:#8B867D}
+.stamp-row b{font-family:var(--m);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#5FD08A}
+.stamp-row b.warn{color:#E0B65C}
+
+.final-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,72px);align-items:center}
+.final-g img{width:100%;border:1px solid #33312D}
+.final-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:30px 0 44px;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:space-between;align-items:center}
+
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1080px){
+  .shots,.mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game,.signs-g{grid-template-columns:minmax(0,1fr)}
+  .signs-sticky{position:static}
+}
+@media (max-width:920px){
+  .nav-l{display:none}
+  .hero-g,.g3,.plans,.nope,.tools,.final-g,.stamp,.auth{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts>div{padding-right:16px}
+  .facts>div:nth-child(2){border-right:0}
+  .facts>div:nth-child(1),.facts>div:nth-child(2){border-bottom:1px solid var(--line)}
+  .tools-pic{order:-1}
+  .cmp-stage,.game-ar{aspect-ratio:4/3}
+}
+@media (max-width:560px){
+  .facts,.shots,.mods{grid-template-columns:minmax(0,1fr)}
+  .facts>div{border-right:0;border-bottom:1px solid var(--line)}
+  .facts>div:last-child{border-bottom:0}
+  .cmp-stage,.game-ar{aspect-ratio:1/1}
+  .file{grid-template-columns:46px minmax(0,1fr)}
+  .file .act{display:none}
+  .sign{grid-template-columns:38px minmax(0,1fr);gap:12px}
+  .sign .lk{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand">
+      <svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#12110F"></rect><rect x="4" y="4" width="11" height="24" fill="#E8171F"></rect><rect x="18" y="4" width="10" height="10" fill="#F2F1ED"></rect></svg>
+      <span><b>Сайты через ИИ</b><i>практический курс</i></span>
+    </a>
+    <nav class="nav-l">
+      <a href="#compare">Сравнить</a>
+      <a href="#game">Игра</a>
+      <a href="#program">Программа</a>
+      <a href="#price">Цена</a>
+    </nav>
+    <a href="#price" class="btn btn-red btn-sm">Купить</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-g">
+      <div>
+        <span class="mono">Курс о вёрстке через нейросеть</span>
+        <h1>Сайты через ИИ,<br>которые не палятся<br><em>как сделанные ИИ</em></h1>
+        <p class="lede">Нейросеть собирает сайты по одной и той же дизайн-системе. Клиент считывает это за долю секунды и платит как за шаблон. Курс о том, что нужно вычистить руками, чтобы работа стоила денег.</p>
+        <div class="hero-cta">
+          <a href="#price" class="btn btn-red">Купить курс
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6 19 12l-6.5 6"></path></svg>
+          </a>
+          <a href="demo/" class="btn btn-ln">Открыть демо</a>
+        </div>
+        <p class="hero-note">Демо без пароля и оплаты: витрина работ и первый модуль целиком.</p>
+      </div>
+      <figure class="hero-vid rv">
+        <video src="img/hero-wide.mp4" autoplay muted loop playsinline poster="img/hero-wide.jpg"></video>
+        <figcaption>Восемь модулей / от нуля до оплаченного заказа</figcaption>
+      </figure>
+    </div>
+    <div class="facts">
+      <div><b>10</b><i>модулей с заданиями</i></div>
+      <div><b class="r">7</b><i>рабочих инструментов внутри курса</i></div>
+      <div><b>5</b><i>файлов правил для твоей нейросети</i></div>
+      <div><b>0</b><i>строк кода, которые пишешь ты</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="compare">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">01 / Разница</span><span class="ln"></span><span class="mono">потяни ползунок</span></div>
+    <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
+      <div class="t"><h2>Один и тот же сайт.<br>Слева ИИ, справа руки.</h2></div>
+      <p>Ни одно слово в тексте не поменялось. Поменялись только те вещи, из-за которых первый вариант выглядит на пять тысяч, а второй — на пятьдесят.</p>
+    </div>
+
+    <div class="cmp" id="cmp">
+      <div class="cmp-stage">
+        <div class="cmp-l">
+          <div class="ms good">
+            <div class="ms-bar"><span class="ms-lg">СтеклА</span><span class="ms-nv"><span>Работы</span><span>Цены</span><span>Контакты</span></span><span class="ms-cta">Замер</span></div>
+            <div class="ms-hero">
+              <span class="ms-eye">Каркасы и перегородки</span>
+              <span class="ms-h">Стеклянные<br>конструкции<br>под ключ</span>
+              <span class="ms-btn">Рассчитать проект<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6 19 12l-6.5 6"></path></svg></span>
+            </div>
+            <div class="ms-row">
+              <span class="ms-c">Замер<span>Приедем и снимем размеры</span></span>
+              <span class="ms-c">Монтаж<span>Своя бригада, без подрядчиков</span></span>
+              <span class="ms-c">Гарантия<span>Два года по договору</span></span>
+            </div>
+            <div class="ms-st"><span><b>2017</b>год основания</span><span><b>3 дня</b>срок замера</span><span><b>2 года</b>гарантия</span></div>
+          </div>
+        </div>
+        <div class="cmp-l cmp-top">
+          <div class="ms bad">
+            <div class="ms-bar"><span class="ms-lg">СтеклА</span><span class="ms-nv"><span>Работы</span><span>Цены</span><span>Контакты</span></span><span class="ms-cta">Замер</span></div>
+            <div class="ms-hero">
+              <span class="ms-eye">— наши услуги —</span>
+              <span class="ms-h">Изготовим и смонтируем<br>стеклянные конструкции<br>под ключ</span>
+              <span class="ms-btn">Оставить заявку →</span>
+            </div>
+            <div class="ms-row">
+              <span class="ms-c">Замер<span>Приедем и снимем размеры</span></span>
+              <span class="ms-c">Монтаж<span>Своя бригада, без подрядчиков</span></span>
+              <span class="ms-c">Гарантия<span>Два года по договору</span></span>
+            </div>
+            <div class="ms-st"><span><b>24/7</b>поддержка</span><span><b>4.9</b>рейтинг</span><span><b>1000+</b>клиентов</span></div>
+          </div>
+        </div>
+        <span class="cmp-tag l">Нейросеть</span>
+        <span class="cmp-tag r">После чистки</span>
+        <div class="cmp-hd"></div>
+        <button class="cmp-kn" id="cmpKn" type="button" role="slider" aria-label="Сравнение до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3.5 12 9 18"></path><path d="M15 6l5.5 6L15 18"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="cmp-hint rv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3.5 12 9 18"></path><path d="M15 6l5.5 6L15 18"></path></svg>
+      <span class="note">Тяни ползунок или жми стрелки на клавиатуре. Разбор каждого отличия — в восьмом модуле.</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="game" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">02 / Проверка глаза</span><span class="ln"></span><span class="mono">спрятано 4 признака</span></div>
+    <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
+      <div class="t"><h2>Найди слоп</h2></div>
+      <p>На этом экране четыре признака нейросети. Тыкай туда, где сайт себя выдаёт. Найдёшь все четыре меньше чем за минуту — глаз у тебя уже поставлен.</p>
+    </div>
+    <div class="game">
+      <div class="game-stage">
+        <div class="game-ar" id="gameAr">
+          <div class="ms bad">
+            <div class="ms-bar"><span class="ms-lg">Тёплый угол</span><span class="ms-nv"><span>Меню</span><span>О нас</span><span>Контакты</span></span><span class="ms-cta">Забронировать</span></div>
+            <div class="ms-hero">
+              <span class="ms-eye">— наша кофейня —</span>
+              <span class="ms-h">Кофе, который согреет<br>любой ваш день<br>в центре города</span>
+              <span class="ms-btn">Забронировать стол →</span>
+            </div>
+            <div class="ms-row">
+              <span class="ms-c">Обжарка<span>Своя, каждую неделю</span></span>
+              <span class="ms-c">Завтраки<span>С восьми утра</span></span>
+              <span class="ms-c">Веранда<span>Двадцать мест</span></span>
+            </div>
+            <div class="ms-st"><span><b>24/7</b>работаем</span><span><b>4.9</b>рейтинг</span><span><b>1000+</b>гостей в месяц</span></div>
+          </div>
+          <button class="hot" type="button" data-k="grad" style="left:38%;top:20%;width:58%;height:42%" aria-label="Найти признак"><span class="pin"></span></button>
+          <button class="hot" type="button" data-k="eye" style="left:4%;top:22%;width:32%;height:9%" aria-label="Найти признак"><span class="pin"></span></button>
+          <button class="hot" type="button" data-k="arrow" style="left:4%;top:49%;width:33%;height:12%" aria-label="Найти признак"><span class="pin"></span></button>
+          <button class="hot" type="button" data-k="stats" style="left:3%;top:83%;width:62%;height:15%" aria-label="Найти признак"><span class="pin"></span></button>
+        </div>
+      </div>
+      <div class="game-side rv">
+        <div class="game-score"><b id="gScore">0</b><span class="mono">из 4 найдено</span></div>
+        <ul class="game-list" id="gList">
+          <li data-k="grad"><span class="bx"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.4 6.4 11.3 12.5 4.8"></path></svg></span><span data-t>Ещё не найдено</span></li>
+          <li data-k="eye"><span class="bx"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.4 6.4 11.3 12.5 4.8"></path></svg></span><span data-t>Ещё не найдено</span></li>
+          <li data-k="arrow"><span class="bx"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.4 6.4 11.3 12.5 4.8"></path></svg></span><span data-t>Ещё не найдено</span></li>
+          <li data-k="stats"><span class="bx"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.4 6.4 11.3 12.5 4.8"></path></svg></span><span data-t>Ещё не найдено</span></li>
+        </ul>
+        <div class="game-done" id="gDone">
+          <p>Четыре из четырёх. Это признаки, которые видно сразу. В курсе разобраны все семь — включая те, что замечают только после того, как их покажут.</p>
+          <a href="#price" class="btn btn-red" style="width:100%">Забрать курс</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">03 / Модуль 08</span><span class="ln"></span><span class="mono">главный модуль курса</span></div>
+    <div class="signs-g">
+      <div class="signs-sticky rv">
+        <h2>Семь признаков,<br>по которым сайт<br>палится за секунду</h2>
+        <p class="note" style="margin-top:20px;max-width:26em">Список открытый — его знает любой практикующий дизайнер. Ценность не в названиях, а в том, что с каждым делать: в курсе на каждый признак разбор, живой пример и правка кодом.</p>
+        <a href="#price" class="btn btn-ln" style="margin-top:26px">Открыть разбор</a>
+      </div>
+      <div class="signs rv">
+        <div class="sign"><span class="n">01</span><b>Композиция первого экрана</b><span class="lk">разбор внутри</span></div>
+        <div class="sign"><span class="n">02</span><b>Сгенерированные люди на фото</b><span class="lk">разбор внутри</span></div>
+        <div class="sign"><span class="n">03</span><b>Обводка, заливка и тень сразу</b><span class="lk">разбор внутри</span></div>
+        <div class="sign open"><span class="n">04</span><b>Типографика по умолчанию</b><span class="lk">видно выше</span></div>
+        <div class="sign open"><span class="n">05</span><b>Стрелки прямо с клавиатуры</b><span class="lk">видно выше</span></div>
+        <div class="sign"><span class="n">06</span><b>Точки-разделители между словами</b><span class="lk">разбор внутри</span></div>
+        <div class="sign open"><span class="n">07</span><b>Враньё в цифрах и тексте</b><span class="lk">видно выше</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">04 / Витрина</span><span class="ln"></span><span class="mono">внутри курса прокручиваются целиком</span></div>
+    <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
+      <div class="t"><h2>Что получается на выходе</h2></div>
+      <p>Четыре сайта в разных нишах, собранные по методу из курса. Внутри они живые: видно устройство каждого блока.</p>
+    </div>
+    <div class="shots">
+      <div class="shot rv"><img src="img/site-cafe.jpg" alt="Сайт спешелти-кофейни" loading="lazy"><div class="cp"><b>Тёплый угол</b><i>кофейня</i></div></div>
+      <div class="shot rv"><img src="img/site-barber.jpg" alt="Сайт барбершопа" loading="lazy"><div class="cp"><b>Барбершоп</b><i>запись на стрижку</i></div></div>
+      <div class="shot rv"><img src="img/site-house.jpg" alt="Сайт строительной компании" loading="lazy"><div class="cp"><b>Дома под ключ</b><i>строительство</i></div></div>
+      <div class="shot rv"><img src="img/site-jewelry.jpg" alt="Сайт ювелирной мастерской" loading="lazy"><div class="cp"><b>Мастерская</b><i>украшения</i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="program">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">05 / Программа</span><span class="ln"></span><span class="mono">10 модулей, 10 заданий</span></div>
+    <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
+      <div class="t"><h2>От нуля до первого<br>оплаченного заказа</h2></div>
+      <p>После каждого модуля задание. Присылаешь работу — разбираем, что поправить. Восемь заданий складываются в портфолио.</p>
+    </div>
+    <div class="mods">
+      <div class="mod rv"><div class="n">01</div><h4>Как ИИ делает сайты</h4><p>Что нейросеть умеет на самом деле и когда выбирать код, а когда конструктор.</p></div>
+      <div class="mod rv"><div class="n">02</div><h4>Как ставить задачу</h4><p>Структура промпта из пяти частей и конструктор промптов под любой заказ.</p></div>
+      <div class="mod rv"><div class="n">03</div><h4>Правки и адаптив</h4><p>Править пачкой вместо переписки, словарь формулировок, починка мобильной.</p></div>
+      <div class="mod rv"><div class="n">04</div><h4>Картинки и фото</h4><p>Где легально брать, как готовить и что делать, когда фото у клиента нет.</p></div>
+      <div class="mod rv"><div class="n">05</div><h4>Публикация</h4><p>Выложить за две минуты, разобраться с доменом, заставить форму слать заявки.</p></div>
+      <div class="mod rv"><div class="n">06</div><h4>Тильда через ИИ</h4><p>Когда нужен конструктор, какой тариф и кто его платит.</p></div>
+      <div class="mod rv"><div class="n">07</div><h4>Реальный заказ</h4><p>Что выяснить до цены, калькулятор оценки, границы правок.</p></div>
+      <div class="mod hot rv"><div class="n">08</div><h4>Убить нейрослоп</h4><p>Семь признаков, стенд с живыми примерами и файлы правил. Главный модуль.</p></div>
+      <div class="mod hot rv"><div class="n">09</div><h4>Где брать заказы</h4><p>Четыре канала, из которых реально идут деньги. Скрипты первого сообщения.</p></div>
+      <div class="mod hot rv"><div class="n">10</div><h4>Тексты без слопа</h4><p>Тест на подстановку, стоп-словарь и пять вопросов вместо выдумывания.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">06 / Инструменты, а не теория</span><span class="ln"></span><span class="mono">один файл открыт</span></div>
+    <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
+      <div class="t"><h2>Пять файлов, которые<br>кидаешь своей нейросети</h2></div>
+      <p>Не конспект. Прикрепляешь файл к чату — и нейросеть собирает по правилам. В Cursor или Claude Code кладёшь в папку проекта, применяются сами.</p>
+    </div>
+    <div class="files">
+      <a class="file rv" href="files/chek-list-7-priznakov.md" download>
+        <span class="n">01</span>
+        <span class="t"><b>Чек-лист прогона по 7 признакам</b>Открываешь новый чат, кидаешь этот файл и код сайта — нейросеть находит слоп и выдаёт правки. Работает и без курса.</span>
+        <span class="act">Скачать
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7.5 10.5 12 15l4.5-4.5"></path><path d="M4 18.5v1.5h16v-1.5"></path></svg>
+        </span>
+      </a>
+      <div class="file lock rv">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="1.6"></rect><path d="M8.2 10.5V7.9a3.8 3.8 0 0 1 7.6 0v2.6"></path></svg></span>
+        <span class="t"><b>Правила: сайт без ИИ-слопа</b>Инструкция для нейросети на 150 строк: жёсткие запреты, обязательные требования, где ломается вёрстка, самопроверка перед сдачей.</span>
+        <span class="act">В курсе</span>
+      </div>
+      <div class="file lock rv">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="1.6"></rect><path d="M8.2 10.5V7.9a3.8 3.8 0 0 1 7.6 0v2.6"></path></svg></span>
+        <span class="t"><b>Заготовка промпта на новый сайт</b>Шаблон задачи с полями плюс приёмы правок, которые экономят круги переписки с моделью.</span>
+        <span class="act">В курсе</span>
+      </div>
+      <div class="file lock rv">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="1.6"></rect><path d="M8.2 10.5V7.9a3.8 3.8 0 0 1 7.6 0v2.6"></path></svg></span>
+        <span class="t"><b>Правила: тексты без слопа</b>Тест на подстановку, пять вопросов к клиенту, стоп-словарь с заменами и формула первого экрана.</span>
+        <span class="act">В курсе</span>
+      </div>
+      <div class="file lock rv">
+        <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="1.6"></rect><path d="M8.2 10.5V7.9a3.8 3.8 0 0 1 7.6 0v2.6"></path></svg></span>
+        <span class="t"><b>Шпаргалка PDF, восемь страниц</b>Библиотека промптов, словарь правок, таблица семи признаков, стоп-словарь, чек-лист приёмки и цены. Печатается.</span>
+        <span class="act">В курсе</span>
+      </div>
+    </div>
+    <p class="note rv" style="margin-top:20px">Первый файл бесплатный и без условий. Скачай, прогони свой сайт и посмотри, сколько признаков найдётся.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">07 / Внутри курса</span><span class="ln"></span><span class="mono">работает в браузере</span></div>
+    <div class="tools">
+      <div class="rv">
+        <h2 style="margin-bottom:26px">Семь инструментов,<br>а не пять часов видео</h2>
+        <div class="tool"><span class="n">01</span><div><b>Конструктор промптов</b><span>Выбираешь нишу, тип сайта и блоки — получаешь готовую задачу, остаётся скопировать.</span></div></div>
+        <div class="tool"><span class="n">02</span><div><b>Песочница правок</b><span>Тренажёр формулировок: пробуешь сказать, что не нравится, и сразу видишь результат.</span></div></div>
+        <div class="tool"><span class="n">03</span><div><b>Чек-лист приёмки</b><span>Восемь пунктов перед сдачей клиенту: ссылки, форма, телефон, тексты, вес картинок.</span></div></div>
+        <div class="tool"><span class="n">04</span><div><b>Чек-лист анти-слопа</b><span>Двенадцать пунктов из восьмого модуля. Прогоняешь сайт и видишь, где он палится.</span></div></div>
+        <div class="tool"><span class="n">05</span><div><b>Калькулятор оценки заказа</b><span>Тип сайта, каталог, контент, сроки — на выходе разумная вилка цены.</span></div></div>
+        <div class="tool"><span class="n">06</span><div><b>Конструктор первого сообщения</b><span>Выбираешь канал и нишу — получаешь готовый текст, с которого начинается заказ.</span></div></div>
+        <div class="tool"><span class="n">07</span><div><b>Тест текста на подстановку</b><span>Вставляешь текст со своего сайта — находит пустые фразы и говорит, чем заменить.</span></div></div>
+      </div>
+      <div class="tools-pic rv">
+        <img src="img/shot-prompt.jpg" alt="Конструктор промптов в курсе" loading="lazy">
+        <img src="img/shot-site.jpg" alt="Собранный сайт из курса" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">08 / Кто ведёт</span><span class="ln"></span><span class="mono">Новосибирск</span></div>
+    <div class="auth">
+      <figure class="auth-ph rv">
+        <img src="img/hero-wide.jpg" alt="Автор курса">
+        <figcaption>Никита / автор курса</figcaption>
+      </figure>
+      <div class="rv">
+        <q>Я не преподаватель. Я собираю сайты нейросетью на заказ, и курс — это мой рабочий метод, а не пересказ чужих статей.</q>
+        <p class="note">Всё, что внутри, я сначала применил на реальных проектах: сайт концертного директора, визитка производства закалённого стекла, ИИ-ассистент для 1С. Восьмой модуль появился после того, как я прогнал по семи признакам собственные работы и нашёл слоп в трёх из них.</p>
+        <div class="auth-l">
+          <div><span>Собираю сайты нейросетью на заказ</span><b>практика</b></div>
+          <div><span>Реальные клиентские проекты в портфолио</span><b>не учебные</b></div>
+          <div><span>Отвечаю в телеграме сам, без ассистентов</span><b>связь</b></div>
+          <div><span>Курс обновляю, когда меняются модели</span><b>поддержка</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="price" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">09 / Цена</span><span class="ln"></span><span class="mono">без подписки</span></div>
+    <div class="head rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
+      <h2>Два варианта</h2>
+      <p>Доступ навсегда, обновления курса тоже. Никаких ежемесячных платежей.</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <h3>Курс</h3>
+        <div class="cond">Доступ навсегда</div>
+        <div class="pr">4 900 ₽</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Восемь модулей целиком</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Пять рабочих инструментов</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Пять файлов правил для нейросети</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>PDF-шпаргалка на восемь страниц</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Все будущие обновления</li>
+        </ul>
+        <button class="btn btn-ln" type="button" data-buy="Курс" data-price="4900">Купить курс</button>
+      </div>
+      <div class="plan pick rv">
+        <h3>Курс и разбор</h3>
+        <div class="cond">Курс плюс работа со мной</div>
+        <div class="pr">9 900 ₽</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Всё из первого варианта</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Разбор десяти твоих заданий в переписке</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Прогон твоего первого сайта по семи признакам</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Помощь с оценкой первого реального заказа</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Ответы в телеграме, без созвонов</li>
+        </ul>
+        <button class="btn btn-red" type="button" data-buy="Курс и разбор" data-price="9900">Взять с разбором</button>
+      </div>
+    </div>
+    <p class="note rv" style="margin-top:22px;max-width:52em">Оплата переводом, доступ выдаю в течение дня. Если после первого модуля поймёшь, что это не твоё — верну деньги, спорить не буду.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">10 / Честно</span><span class="ln"></span><span class="mono">чтобы не было возвратов</span></div>
+    <div class="head rv" style="margin-bottom:clamp(26px,3.4vw,44px)"><h2>Кому не подойдёт</h2></div>
+    <div class="nope">
+      <div class="nope-i rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        <div><b>Тем, кто хочет стать программистом</b><span>Здесь не учат писать код. Здесь учат ставить задачу, править и сдавать работу.</span></div>
+      </div>
+      <div class="nope-i rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        <div><b>Тем, кто ждёт заработок без работы</b><span>Сайт нейросеть соберёт. Клиента придётся искать самому, и это дольше, чем сборка.</span></div>
+      </div>
+      <div class="nope-i rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        <div><b>Практикующим веб-дизайнерам</b><span>Если ты уже делаешь сайты руками в Фигме — семь признаков ты и так знаешь.</span></div>
+      </div>
+      <div class="nope-i rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        <div><b>Тем, кто не готов вычитывать текст</b><span>Самый скучный шаг курса — читать глазами всё, что написала нейросеть. Без него результат разваливается.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">11 / Вопросы</span><span class="ln"></span></div>
+    <div class="faq rv" id="faq">
+      <div class="q"><button type="button">Нужно ли уметь программировать?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+        <div class="a"><p>Нет. Ни строчки кода ты не пишешь — его пишет нейросеть. Твоя работа: поставить задачу, посмотреть результат, сказать, что поправить, и принять работу. Курс про эти четыре шага.</p></div></div>
+      <div class="q"><button type="button">Какая нейросеть нужна и сколько она стоит?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+        <div class="a"><p>Метод работает в любой: Claude, ChatGPT, DeepSeek, GigaChat. В курсе показываю на Claude, потому что он лучше держит длинную вёрстку, и разбираю, как оплатить подписку из России. На бесплатных тарифах тоже получается, просто дольше.</p></div></div>
+      <div class="q"><button type="button">Сколько времени занимает один сайт?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+        <div class="a"><p>Первый — день или два, пока привыкаешь. Дальше лендинг собирается за вечер, если у клиента есть тексты и фото. Больше всего времени уходит не на сборку, а на выяснение задачи и вычитку.</p></div></div>
+      <div class="q"><button type="button">Курс обновляется? Нейросети меняются каждый месяц<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+        <div class="a"><p>Да, и обновления входят в цену. Восьмой модуль про нейрослоп появился уже после первой версии. Метод при этом от модели почти не зависит: признаки шаблонности одинаковы у всех, потому что учились они на одном и том же.</p></div></div>
+      <div class="q"><button type="button">Как получить доступ после оплаты?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+        <div class="a"><p>Пишешь в телеграм, я присылаю реквизиты, после перевода — ссылку и пароль. В течение дня, обычно быстрее. Курс открывается в браузере, ничего скачивать не надо, работает и с телефона.</p></div></div>
+      <div class="q"><button type="button">А если не понравится?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+        <div class="a"><p>Сначала открой демо — там витрина работ и первый модуль целиком, без оплаты и пароля. Если купил и после первого модуля решил, что не твоё — верну деньги без разбирательств.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="wrap">
+    <div class="rule rv"><span class="mono">12 / Самопроверка</span><span class="ln"></span><span class="mono">эта страница</span></div>
+    <div class="stamp">
+      <div class="rv">
+        <h2>Эта страница прошла<br>собственный чек-лист</h2>
+        <p class="lede" style="margin-top:22px">Было бы странно учить убирать нейрослоп на сайте, который сам им набит. Справа — результат прогона по тому же файлу, который лежит выше бесплатно. Один пункт с оговоркой: врать в свою пользу было бы иронично.</p>
+        <a href="files/chek-list-7-priznakov.md" download class="btn btn-ln" style="margin-top:28px">Забрать чек-лист
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7.5 10.5 12 15l4.5-4.5"></path><path d="M4 18.5v1.5h16v-1.5"></path></svg>
+        </a>
+      </div>
+      <div class="stamp-box rv">
+        <div class="stamp-row"><span>Первый экран без затемнения-костыля</span><b>чисто</b></div>
+        <div class="stamp-row"><span>Портрет в шапке — ИИ, но авторский аватар, а не сток</span><b class="warn">с оговоркой</b></div>
+        <div class="stamp-row"><span>Один приём выделения на элемент</span><b>чисто</b></div>
+        <div class="stamp-row"><span>Заголовки прямоугольником, межстрочка 92%</span><b>чисто</b></div>
+        <div class="stamp-row"><span>Ни одного эмодзи и символа с клавиатуры</span><b>чисто</b></div>
+        <div class="stamp-row"><span>Ни одной точки-разделителя</span><b>чисто</b></div>
+        <div class="stamp-row"><span>Все цифры проверены и настоящие</span><b>чисто</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="start" style="padding-top:0">
+  <div class="wrap final-g">
+    <div class="rv">
+      <span class="mono">Начать</span>
+      <h2 style="margin:20px 0 0">Посмотри демо,<br>потом решай</h2>
+      <p class="lede" style="margin-top:22px">Первый модуль и витрина работ открыты бесплатно, без пароля и регистрации.</p>
+      <div class="final-cta">
+        <a href="demo/" class="btn btn-red">Открыть демо
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6 19 12l-6.5 6"></path></svg>
+        </a>
+        <a href="#" class="btn btn-ln" data-tg>Написать в телеграм</a>
+      </div>
+    </div>
+    <div class="rv"><img src="img/laptop.jpg" alt="Курс открыт в браузере" loading="lazy"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Сайты через ИИ — практический курс</span>
+    <span>Автор — Cold Infinity</span>
+    <span class="mono">2026</span>
+  </div>
+</footer>
+
+<script>
+/* ============ НАСТРОЙКИ — МЕНЯТЬ ЗДЕСЬ ============ */
+var CFG = {
+  tg: 'Cold_69',   // ник в телеграме без собачки
+  payCourse: '',   // ссылка на оплату курса — вставить, когда будет самозанятость
+  payPro: ''       // ссылка на оплату варианта с разбором
+};
+/* ================================================== */
+
+(function(){
+  'use strict';
+  var $  = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  $$('[data-tg]').forEach(function(a){ a.href='https://t.me/'+CFG.tg; a.target='_blank'; a.rel='noopener'; });
+
+  $$('[data-buy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var name=b.getAttribute('data-buy'), price=b.getAttribute('data-price');
+      var link = (name.indexOf('разбор')>-1 ? CFG.payPro : CFG.payCourse);
+      if(link){ window.open(link,'_blank','noopener'); return; }
+      var text='Здравствуйте! Хочу купить курс «Сайты через ИИ».\nВариант: '+name+' — '+price+' руб.\nПришлите, пожалуйста, реквизиты.';
+      if(navigator.clipboard){ try{ navigator.clipboard.writeText(text); }catch(e){} }
+      window.open('https://t.me/'+CFG.tg+'?text='+encodeURIComponent(text),'_blank','noopener');
+    });
+  });
+
+  /* ---------- COMPARE ---------- */
+  (function(){
+    var box=$('#cmp'); if(!box) return;
+    var stage=$('.cmp-stage',box), kn=$('#cmpKn'), pos=50, dragging=false, touched=false;
+    function set(p){
+      pos=Math.max(0,Math.min(100,p));
+      box.style.setProperty('--x', pos+'%');
+      kn.setAttribute('aria-valuenow', Math.round(pos));
+    }
+    function fromEvent(e){
+      var r=stage.getBoundingClientRect();
+      set((e.clientX-r.left)/r.width*100);
+    }
+    box.addEventListener('pointerdown',function(e){
+      dragging=true; touched=true;
+      try{ box.setPointerCapture(e.pointerId); }catch(err){}
+      fromEvent(e);
+    });
+    box.addEventListener('pointermove',function(e){ if(dragging){ e.preventDefault(); fromEvent(e); } });
+    box.addEventListener('pointerup',function(){ dragging=false; });
+    box.addEventListener('pointercancel',function(){ dragging=false; });
+    kn.addEventListener('keydown',function(e){
+      var step = e.shiftKey ? 10 : 3;
+      if(e.key==='ArrowLeft'){ e.preventDefault(); touched=true; set(pos-step); }
+      if(e.key==='ArrowRight'){ e.preventDefault(); touched=true; set(pos+step); }
+      if(e.key==='Home'){ e.preventDefault(); touched=true; set(0); }
+      if(e.key==='End'){ e.preventDefault(); touched=true; set(100); }
+    });
+    set(50);
+    if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var shown=false;
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(en){
+          if(!en.isIntersecting || shown) return;
+          shown=true; io.disconnect();
+          /* один проход: показываем обе стороны целиком, потом ставим ровно */
+          var keys=[[0,50],[.30,86],[.68,14],[1,50]], t0=null, dur=2600;
+          function ease(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+          function at(k){
+            for(var i=1;i<keys.length;i++){
+              if(k<=keys[i][0]){
+                var a=keys[i-1], b=keys[i];
+                var t=(k-a[0])/(b[0]-a[0]);
+                return a[1]+(b[1]-a[1])*ease(t);
+              }
+            }
+            return 50;
+          }
+          function tick(ts){
+            if(touched) return;
+            if(!t0) t0=ts;
+            var k=Math.min(1,(ts-t0)/dur);
+            set(at(k));
+            if(k<1) requestAnimationFrame(tick); else set(50);
+          }
+          setTimeout(function(){ if(!touched) requestAnimationFrame(tick); }, 380);
+        });
+      },{threshold:.4});
+      io.observe(box);
+    }
+  })();
+
+  /* ---------- GAME ---------- */
+  (function(){
+    var ar=$('#gameAr'); if(!ar) return;
+    var NAMES={
+      grad:'Фиолетово-синий градиент',
+      eye:'Капс-ярлычок в тире',
+      arrow:'Стрелка прямо с клавиатуры',
+      stats:'Выдуманная статистика'
+    };
+    var found={}, total=4;
+    var score=$('#gScore'), done=$('#gDone');
+    $$('.hot',ar).forEach(function(h){
+      h.addEventListener('click',function(){
+        var k=h.getAttribute('data-k');
+        if(found[k]) return;
+        found[k]=true;
+        var n=Object.keys(found).length;
+        h.classList.add('got');
+        $('.pin',h).textContent=n;
+        var li=$('#gList li[data-k="'+k+'"]');
+        if(li){ li.classList.add('got'); $('[data-t]',li).textContent=NAMES[k]; }
+        score.textContent=n;
+        if(n===total) done.classList.add('on');
+      });
+    });
+  })();
+
+  /* ---------- FAQ ---------- */
+  $$('#faq .q button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var q=b.parentNode, was=q.classList.contains('open');
+      $$('#faq .q').forEach(function(x){ x.classList.remove('open'); });
+      if(!was) q.classList.add('open');
+    });
+  });
+
+  /* ---------- REVEAL ---------- */
+  if('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -6% 0px', threshold:.04});
+    $$('.rv').forEach(function(el){ io2.observe(el); });
+    setTimeout(function(){ $$('.rv').forEach(function(el){ el.classList.add('in'); }); }, 2600);
+  } else {
+    $$('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
