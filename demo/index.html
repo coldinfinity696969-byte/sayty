@@ -567,9 +567,21 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
   .ms-h{ font-size:30px; }
 }
 @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } html{ scroll-behavior:auto; } }
+
+.source{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;font-weight:650;overflow-wrap:anywhere}
+.source:hover{color:#bd2529}
+.rail-foot,.mark-s{color:#adadad}
+.nav a:focus-visible, .check label:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #4587ed;outline-offset:3px}
+.hero h1{line-height:.98}
+.demo-ribbon{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 20px;line-height:1.35;padding:9px 14px;background:#b80f1a}
+.demo-ribbon a{color:white;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:4px 0}
+@media(max-width:900px){.main .demo-ribbon{position:relative;top:auto;z-index:2}.main section[id]{scroll-margin-top:68px}.hero .lede{font-size:18px}.field input,.field select,textarea{font-size:16px}}
+@media(max-width:530px){.hero .hero-copy{padding-top:30px}.hero .cta{gap:10px}.hero .cta .btn{min-height:48px;padding:13px 18px;font-size:14px}.hero .hero-stats{margin-top:24px}.demo-ribbon{font-size:13px;gap:4px 10px}.hero .hero-tags{gap:6px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transform:none!important;opacity:1!important;transition:none!important}}
+
 </style>
 
-<script>window.COURSE_DEMO=true;</script><script>(function(){var M={"scCopy": "<button><\/button>", "scCode": "<pre><\/pre>", "pbCopy": "<button><\/button>", "pbType": "<select id=\"pbType\"><option value=\"landing\">Лендинг под заявки<\/option><option value=\"card\">Сайт-визитка<\/option><option value=\"catalog\">Каталог товаров<\/option><option value=\"multi\">Многостраничный<\/option><\/select>", "pbNiche": "<input type=\"text\" id=\"pbNiche\" value=\"строительство домов\" spellcheck=\"false\">", "pbCity": "<input type=\"text\" id=\"pbCity\" value=\"Самара\" spellcheck=\"false\">", "pbStyle": "<select id=\"pbStyle\"><option value=\"Светлый минимализм, много воздуха, крупная типографика\">Светлый минимализм<\/option><option value=\"Тёмный премиальный, глубокий фон, акцентные детали\">Тёмный премиум<\/option><option value=\"Яркий и дружелюбный, живые цвета, круглые формы\">Яркий и дружелюбный<\/option><option value=\"Строгий деловой, сдержанные цвета, чёткая сетка\">Строгий деловой<\/option><\/select>", "pbBlocks": "<div><\/div>", "pbOut": "<pre><\/pre>", "ckCount": "<span><\/span>", "check": "<div><\/div>", "ckBar": "<i><\/i>", "esType": "<select id=\"esType\"><option value=\"8000\">Визитка<\/option><option value=\"16000\" selected>Лендинг под заявки<\/option><option value=\"26000\">Многостраничник<\/option><option value=\"32000\">Сайт с каталогом<\/option><\/select>", "esCat": "<select id=\"esCat\"><option value=\"0\" selected>Каталога нет<\/option><option value=\"4000\">До 20<\/option><option value=\"9000\">20–50<\/option><option value=\"16000\">Больше 50<\/option><\/select>", "esContent": "<select id=\"esContent\"><option value=\"0\" selected>Клиент даёт<\/option><option value=\"5000\">Тексты пишем мы<\/option><option value=\"9000\">Тексты и фото на нас<\/option><\/select>", "esPlat": "<select id=\"esPlat\"><option value=\"0\" selected>Код — делает ИИ<\/option><option value=\"8000\">Тильда — руками<\/option><\/select>", "esRush": "<input type=\"checkbox\" id=\"esRush\">", "esMulti": "<input type=\"checkbox\" id=\"esMulti\">", "esOut": "<div><\/div>", "esHint": "<div><\/div>", "stand": "<div><\/div>", "fmCopy": "<button><\/button>", "fmCh": "<select id=\"fmCh\">\n                    <option value=\"local\">Локальный бизнес, первое письмо<\/option>\n                    <option value=\"chat\">Чат предпринимателей<\/option>\n                    <option value=\"known\">Знакомый с бизнесом<\/option>\n                    <option value=\"price\">Ответ на «а сколько стоит»<\/option>\n                  <\/select>", "fmNiche": "<input type=\"text\" id=\"fmNiche\" value=\"автосервис\" spellcheck=\"false\">", "fmCity": "<input type=\"text\" id=\"fmCity\" value=\"Новосибирск\" spellcheck=\"false\">", "fmName": "<input type=\"text\" id=\"fmName\" value=\"Никита\" spellcheck=\"false\">", "fmOut": "<pre><\/pre>", "fmHint": "<div><\/div>", "txCount": "<span><\/span>", "txIn": "<textarea id=\"txIn\" class=\"txt-in\" spellcheck=\"false\" rows=\"5\">Мы — команда профессионалов с индивидуальным подходом к каждому клиенту. Предлагаем широкий спектр услуг по доступным ценам и высокое качество работ в кратчайшие сроки.<\/textarea>", "txOut": "<div><\/div>"},C={},g=document.getElementById.bind(document);document.getElementById=function(id){var e=g(id);if(e||!M[id])return e;if(!C[id]){var t=document.createElement("template");t.innerHTML=M[id];C[id]=t.content.firstChild;}return C[id];};})();</script>
+<script>window.COURSE_DEMO=true;</script><script>(function(){var M={"scCopy": "<button><\/button>", "scCode": "<pre><\/pre>", "pbCopy": "<button><\/button>", "pbType": "<select id=\"pbType\"><option value=\"landing\">Лендинг под заявки<\/option><option value=\"card\">Сайт-визитка<\/option><option value=\"catalog\">Каталог товаров<\/option><option value=\"multi\">Многостраничный<\/option><\/select>", "pbNiche": "<input type=\"text\" id=\"pbNiche\" value=\"строительство домов\" spellcheck=\"false\">", "pbCity": "<input type=\"text\" id=\"pbCity\" value=\"Самара\" spellcheck=\"false\">", "pbStyle": "<select id=\"pbStyle\"><option value=\"Светлый минимализм, много воздуха, крупная типографика\">Светлый минимализм<\/option><option value=\"Тёмный премиальный, глубокий фон, акцентные детали\">Тёмный премиум<\/option><option value=\"Яркий и дружелюбный, живые цвета, круглые формы\">Яркий и дружелюбный<\/option><option value=\"Строгий деловой, сдержанные цвета, чёткая сетка\">Строгий деловой<\/option><\/select>", "pbBlocks": "<div><\/div>", "pbOut": "<pre><\/pre>", "ckCount": "<span><\/span>", "check": "<div><\/div>", "ckBar": "<i><\/i>", "esType": "<select id=\"esType\"><option value=\"8000\">Визитка<\/option><option value=\"16000\" selected>Лендинг под заявки<\/option><option value=\"26000\">Многостраничник<\/option><option value=\"32000\">Сайт с каталогом<\/option><\/select>", "esCat": "<select id=\"esCat\"><option value=\"0\" selected>Каталога нет<\/option><option value=\"4000\">До 20<\/option><option value=\"9000\">21–50<\/option><option value=\"16000\">Больше 50<\/option><\/select>", "esContent": "<select id=\"esContent\"><option value=\"0\" selected>Клиент даёт<\/option><option value=\"5000\">Тексты пишем мы<\/option><option value=\"9000\">Тексты и фото на нас<\/option><\/select>", "esPlat": "<select id=\"esPlat\"><option value=\"0\" selected>Код — делает ИИ<\/option><option value=\"8000\">Тильда — руками<\/option><\/select>", "esRush": "<input type=\"checkbox\" id=\"esRush\">", "esMulti": "<input type=\"checkbox\" id=\"esMulti\">", "esOut": "<div><\/div>", "esHint": "<div><\/div>", "stand": "<div><\/div>", "fmCopy": "<button><\/button>", "fmCh": "<select id=\"fmCh\">\n                    <option value=\"local\">Локальный бизнес, первое письмо<\/option>\n                    <option value=\"chat\">Чат предпринимателей<\/option>\n                    <option value=\"known\">Знакомый с бизнесом<\/option>\n                    <option value=\"price\">Ответ на «а сколько стоит»<\/option>\n                  <\/select>", "fmNiche": "<input type=\"text\" id=\"fmNiche\" value=\"автосервис\" spellcheck=\"false\">", "fmCity": "<input type=\"text\" id=\"fmCity\" value=\"Новосибирск\" spellcheck=\"false\">", "fmName": "<input type=\"text\" id=\"fmName\" value=\"Никита\" spellcheck=\"false\">", "fmOut": "<pre><\/pre>", "fmHint": "<div><\/div>", "txCount": "<span><\/span>", "txIn": "<textarea id=\"txIn\" class=\"txt-in\" spellcheck=\"false\" rows=\"5\">Мы — команда профессионалов с индивидуальным подходом к каждому клиенту. Предлагаем широкий спектр услуг по доступным ценам и высокое качество работ в кратчайшие сроки.<\/textarea>", "txOut": "<div><\/div>"},C={},g=document.getElementById.bind(document);document.getElementById=function(id){var e=g(id);if(e||!M[id])return e;if(!C[id]){var t=document.createElement("template");t.innerHTML=M[id];C[id]=t.content.firstChild;}return C[id];};})();</script>
 
 <div id="gate" role="dialog" aria-label="Доступ к курсу">
   <div class="gate-box">
@@ -616,7 +628,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
       <a href="#m9"><span class="n">09</span><span>Где брать заказы</span></a>
       <a href="#m10"><span class="n">10</span><span>Тексты без слопа</span></a>
     </nav>
-    <div class="rail-foot">Автор — Cold Infinity.<br>Задания присылай в чат.</div>
+    <div class="rail-foot">Никита Ульянов<br>Обновлено 29.12.2026</div>
   </aside>
 
   <main class="main">
@@ -628,7 +640,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
       <div class="hero-scrim"></div>
       <div class="wrap"><div class="hero-in">
         <div class="hero-top">
-          <span class="mark-t" style="font-size:15px">LOOKED THROUGH AI</span>
+          <span class="mark-t" style="font-size:15px">НИКИТА УЛЬЯНОВ</span>
           <div class="hero-tags">
             <span class="pill solid">Практический курс</span>
             <span class="pill">10 модулей</span>
@@ -638,7 +650,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 
         <div class="hero-copy">
           <h1>Собирай<br><span class="thin">сайты руками</span><br><span class="rd">ИИ</span></h1>
-          <p class="lede">С нуля до первого оплаченного заказа. Для тех, кто разбирается в сайтах, но не программирует и не собирается учиться.</p>
+          <p class="lede">Собери первый сайт, проверь его на телефоне и научись объяснять клиенту, что входит в стоимость работы.</p>
           <div class="cta">
             <a class="btn btn-primary" href="#showcase">Смотреть работы</a>
             <a class="btn btn-ghost" id="hero-cta2" href="#m1">Начать курс</a>
@@ -648,7 +660,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
         <div class="hero-stats">
           <div class="hstat"><b>0</b><div class="t">строк кода</div><div class="d">Пишет ИИ. Ты ставишь задачу и принимаешь работу.</div></div>
           <div class="hstat"><b class="y">7</b><div class="t">рабочих инструментов</div><div class="d">Конструктор промптов, песочница, два чек-листа, калькулятор, конструктор сообщений, тест текста.</div></div>
-          <div class="hstat"><b>10</b><div class="t">заданий с проверкой</div><div class="d">Каждое присылаешь — разбираем и правим.</div></div>
+          <div class="hstat"><b>10</b><div class="t">практических заданий</div><div class="d">На тарифе с разбором я проверю каждую работу в переписке.</div></div>
         </div>
       </div></div>
     </header>
@@ -700,7 +712,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
             <span class="lbl">Что освоишь</span>
             <span>Кто здесь исполнитель, а кто заказчик</span>
             <span>Выбор между кодом и конструктором</span>
-            <span>Первый рабочий сайт за пять минут</span>
+            <span>Первую страницу и проверку в браузере</span>
           </div>
         </div></div>
       </div>
@@ -708,7 +720,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
         <div class="row">
           <div class="col">
             <p class="big-p">Сайт — это файл с разметкой, который браузер превращает в страницу. Раньше такие файлы писали программисты руками. Сейчас их пишет ИИ по твоему описанию.</p>
-            <p>Представь очень быстрого исполнителя: он отлично верстает, но не читает мысли. Весь навык — научиться <strong>чётко объяснять</strong>. Больше в этой профессии ничего не нужно.</p>
+            <p>Представь, что поручаешь страницу верстальщику. Чтобы он не гадал, покажи пример, дай текст и объясни, что должно произойти после нажатия кнопки. Затем проверь результат сам.</p>
           </div>
           <div class="side">
             <div class="note"><div class="t">Главное недоразумение</div><p>«Работать с ИИ» — это не про технику. Это про умение поставить задачу: то же самое, что объяснить подрядчику, что построить.</p></div>
@@ -717,46 +729,46 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 
         <div class="row solo"><div class="col">
           <h3>Как это выглядит на экране</h3>
-          <p class="anat-note">Никакого кода в глаза — ты просто пишешь текст, а ИИ выдаёт готовый сайт. Вот реальные экраны, не рисунок: тот самый промпт из курса и что из него вышло.</p>
+          <p>Вот как я собирал учебный сайт. Сравни исходный запрос и готовую страницу. Расположение кнопок в твоей версии приложения может отличаться.</p>
           <div class="shots" data-demo-lock="Реальные экраны Claude — в полной версии"></div>
         </div></div>
 
         <div class="row">
           <div class="col">
-            <h3>Где работать в Claude</h3>
-            <p>В Claude вверху есть две вкладки — <strong>Home</strong> и <strong>Code</strong>. Для сайтов работай во вкладке <strong>Code</strong>, это принципиально.</p>
-            <div class="shot-tabs-wrap"><img src="data:image/jpeg;base64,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" alt="Вкладки Home и Code в Claude"></div>
-            <p><strong>Home</strong> — обычный чат: спросить, обсудить, написать текст. Удобно для болтовни, но не для стройки.</p>
-            <p><strong>Code</strong> — рабочая среда под проекты и файлы. Здесь ИИ собирает сайт как настоящий файл, держит его в проекте и <strong>правит точечно, а не переписывает всё заново каждый раз</strong>. Отсюда — стабильнее результат, больше рабочего контекста под проект и экономнее расход. Именно тут сайты получаются лучше всего.</p>
-            <p>Проще говоря: болтать — в Home, делать сайты — в Code.</p>
+            <h3>Как собрать первый файл</h3>
+            <p>Для первого упражнения нужен один файл <strong>index.html</strong>. Сделай отдельную папку, чтобы рабочие материалы других клиентов в неё не попали.</p>
+            <div class="shot-tabs-wrap"><img src="data:image/jpeg;base64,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" alt="Пример расположения вкладок в одной из версий Claude"></div>
+            <p><strong>В обычном чате</strong> попроси готовый HTML со встроенными стилями. Скачай файл или скопируй код без рамки в текстовый редактор. Сохрани как index.html в UTF-8. Убедись, что в конце нет .txt.</p>
+            <p><strong>В Claude Code</strong> при наличии доступа выбери вкладку Code в приложении для компьютера. Укажи локальную папку и попроси создать в ней index.html. Перед правкой проверь, какие файлы изменятся.</p>
+            <p>Открой index.html в браузере. Если увидел текст программы, проверь расширение файла. <a class="source" href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer">Как устроена вкладка Code</a></p>
           </div>
           <div class="side">
-            <div class="note"><div class="t">Какую модель выбрать</div><p>Для универсальных задач и создания сайтов бери <strong>Opus 4.8</strong> — оптимально по скорости и качеству.</p><p>Если задача серьёзнее и сложнее — <strong>Opus 5</strong> или <strong>Fable 5</strong>.</p></div>
-            <div class="note warn"><div class="t">Но осторожно с мощными</div><p>На Opus 5 и Fable 5 <strong>токены тратятся заметно быстрее</strong>. Не гоняй их по мелочам — для сайтов Opus 4.8 хватает с запасом.</p></div>
+            <div class="note"><div class="t">Какую модель выбрать</div><p>Начни с доступной модели. Попроси изменить только кнопку и проверь, что остальные блоки остались на месте. Для сложной ошибки приложи скриншот и опиши, как её повторить.</p></div>
+            <div class="note warn"><div class="t">Сохраняй рабочую версию</div><p>До большой правки скопируй папку сайта. Если новый вариант хуже, сможешь вернуться к прежнему.</p></div>
           </div>
         </div>
 
         <div class="row">
           <div class="col">
-            <h3>Подписка Claude Pro и как оплатить из России</h3>
-            <p>На бесплатном тарифе можно попробовать, но для нормальной работы нужен <strong>Claude Pro</strong>: больше лимитов, доступ к сильным моделям, стабильнее для проектов. Один полноценный сайт он тянет спокойно.</p>
-            <h4>Как купить из России</h4>
+            <h3>Нужна ли подписка</h3>
+            <p>Сначала собери учебную страницу в доступном тебе чате. Покупать конкретную модель ради курса не нужно. Если работаешь с файлами каждый день, сравни инструменты и лимиты своего тарифа.</p>
+            <h4>Перед оплатой</h4>
             <ul>
-              <li><strong>Озон Банк</strong> — в приложении есть раздел «Зарубежные сервисы», через него подписка оплачивается напрямую.</li>
-              <li><strong>ggsel</strong> — маркетплейс, там много продавцов подписки, цены у всех разные. Смотри на отзывы продавца — и всё покупается без проблем.</li>
+              <li>Проверь, поддерживается ли твоя страна в <a class="source" href="https://www.anthropic.com/supported-countries" target="_blank" rel="noopener noreferrer">списке Anthropic</a>. Если её нет, выбери доступный сервис с генерацией HTML.</li>
+              <li>Сверь <a class="source" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">тарифы Claude</a> и условия в своём аккаунте. Проверь доступ к Code, период оплаты, итоговую сумму и дату продления.</li>
             </ul>
-            <p>Оформить подписку не проблема, способов хватает — выбирай удобный.</p>
+            <p>Если подписка уже есть, сначала посмотри её статус в настройках. Не передавай продавцам пароль, коды входа или данные сессии.</p>
           </div>
           <div class="side">
-            <div class="note warn"><div class="t">Важно: один аккаунт</div><p>Покупай и активируй подписку всегда на <strong>один и тот же аккаунт</strong> Claude. Так не потеряешь проекты и историю, и продление пройдёт гладко.</p></div>
-            <div class="note"><div class="t">Про лимиты</div><p>Лимита хватает, чтобы собрать полноценный сайт. Упёрся — <strong>лимит обновляется через несколько часов</strong> (обычно около 3–5), и продолжаешь с того же места.</p></div>
+            <div class="note warn"><div class="t">Где хранить проект</div><p>Сохраняй сайт и исходники у себя. Для следующего чата достаточно рабочей папки и короткого описания того, что уже согласовал клиент.</p></div>
+            <div class="note"><div class="t">Если закончился лимит</div><p>Посмотри срок восстановления в приложении. Он зависит от тарифа и вида ограничения. Пока ждёшь, проверь сайт на телефоне и собери правки в один список.</p></div>
           </div>
         </div>
 
         <div class="row solo"><div class="col">
           <h3>Два пути</h3>
           <div class="cards c2">
-            <div class="card"><h5><span class="kx">A</span>Код</h5><p>ИИ пишет готовый сайт файлом, ты публикуешь на бесплатном хостинге. Полный контроль, ноль затрат, быстро.</p><p>Лендинги, визитки, промо. <strong>С этого начинаем.</strong></p></div>
+            <div class="card"><h5><span class="kx">А</span>Код</h5><p>ИИ готовит файлы. Сначала ты открываешь их на компьютере, затем выбираешь хостинг под задачу и бюджет. Этот путь разберём на примере визитки.</p></div>
             <div class="card"><h5><span class="kx">Б</span>Тильда</h5><p>Клиент просит именно конструктор или хочет сам потом редактировать сайт.</p><p>Собираешь мышкой, ИИ помогает структурой и текстами. Модуль 06.</p></div>
           </div>
         </div></div>
@@ -796,26 +808,26 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
           <div class="col">
             <h3>Первая страница — делай сейчас</h3>
             <ol class="steps">
-              <li><span class="sn">1</span><div class="st"><b>Открой Claude, вкладку Code</b>Это рабочая среда под сайты.</div></li>
-              <li><span class="sn">2</span><div class="st"><b>Вставь промпт</b>Готовый лежит справа, копируется кнопкой.</div></li>
-              <li><span class="sn">3</span><div class="st"><b>Claude соберёт сайт сам</b>Он создаст файл и покажет готовую страницу в окне предпросмотра. Ничего сохранять и скачивать руками не нужно.</div></li>
-              <li><span class="sn">4</span><div class="st"><b>Не нравится — скажи словами</b>«Сделай кнопку зелёной, добавь блок отзывов». Сайт меняется на глазах.</div></li>
+              <li><span class="sn">1</span><div class="st"><b>Выбери рабочее место</b>Подойдёт обычный чат с генерацией HTML или приложение с доступом к папке сайта.</div></li>
+              <li><span class="sn">2</span><div class="st"><b>Опиши результат</b>Например, попроси страницу кофейни с меню и кнопкой брони. Дай адрес и часы работы или пометь их как учебные данные.</div></li>
+              <li><span class="sn">3</span><div class="st"><b>Открой результат</b>Сохрани index.html и открой двойным щелчком. Проверь на узком экране, помещаются ли название и кнопка.</div></li>
+              <li><span class="sn">4</span><div class="st"><b>Проверь одну правку</b>Попроси увеличить кнопку и сохранить всё остальное. Обнови страницу в браузере и сравни обе версии.</div></li>
             </ol>
-            <p class="big-p">Главное правило: <strong>проси Claude — он многое сделает за тебя.</strong></p>
-            <p>Нужно расширение, файл, папка, что-то скачать или настроить — не разбирайся сам. Просто попроси: «сделай файл», «подскажи, куда нажать», «собери структуру». Claude создаст, объяснит и проведёт по шагам. Ты ставишь задачу — он выполняет.</p>
+            <p class="big-p">Сначала проверь одну задачу посетителя. Для кофейни это может быть бронь столика.</p>
+            <p>Пройди путь от меню до кнопки. Если она открывает форму, попробуй отправку на тестовых данных. В учебной версии прямо обозначь, что настоящей брони нет.</p>
           </div>
           <div class="side">
             <span class="lbl side-h">Промпт / первая страница</span>
             <div class="panel" data-demo-lock="Готовый промпт — в полной версии"></div>
-            <div class="note"><div class="t">Почему Claude, а не ChatGPT</div><p>В Claude во вкладке Code сайт собирается и открывается сам — Claude делает техническую часть за тебя. В ChatGPT код пришлось бы переносить в файл вручную. Поэтому для сайтов Claude удобнее.</p></div>
+            <div class="note"><div class="t">Если работаешь в ChatGPT</div><p>Вставь то же задание. Попроси один HTML-файл и открой его в браузере. Для следующей правки приложи последнюю версию файла, если чат не видит её.</p></div>
           </div>
         </div>
 
         <div class="row solo"><div class="col">
-          <div class="task"><div class="t">Задание 01</div><p>Сделай три визитки одним файлом: автосервис, маникюрный салон, доставка пиццы. Открой каждую в браузере. В каждой поменяй через ИИ хотя бы одну вещь.</p><p>Цель — почувствовать цикл руками. Пришли скриншоты.</p></div>
+          <div class="task"><div class="t">Задание 01</div><p>Собери три визитки. Для каждой сделай отдельную папку с index.html. Попробуй автосервис, маникюрный салон и доставку пиццы. Измени по одному элементу и проверь все три страницы на компьютере и телефоне.</p></div>
         </div></div>
       </div>
-    </section>
+    </div></section>
 
     <!-- ================= M2 ================= -->
     <section class="mod band band-white" id="m2">
@@ -889,7 +901,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
           </div>
           <div class="gains">
             <span class="lbl">Что освоишь</span>
-            <span>Публикацию за две минуты без программ</span>
+            <span>Публикацию и обновление сайта по прежнему адресу</span>
             <span>Как устроены домены и на кого их оформлять</span>
             <span>Чеклист приёмки перед сдачей</span>
           </div>
@@ -999,7 +1011,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
           <div class="col">
             <h2>Дальше — <span class="thin">только практика</span></h2>
             <p class="big-p">Курс даёт метод и инструменты, но навык ставится руками. Бери задачи, ошибайся, спрашивай.</p>
-            <p>Через три-четыре реальных заказа ты будешь делать сайты быстрее, чем читал этот курс. И начнёшь замечать, что узкое место давно не техника, а умение договориться с заказчиком.</p>
+            <p>Для портфолио сохрани первый и последний варианты. Подпиши, что изменил, почему и как проверил результат.</p>
             <div class="cta" style="margin-top:26px">
               <a class="btn btn-primary btn-lg" id="cta-tg" href="https://t.me/Cold_69" target="_blank" rel="noopener">Связаться со мной</a>
             </div>
@@ -1024,20 +1036,20 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
     var v=document.querySelector('.hero-bg');
     if(!v) return;
     function upd(){
-      var small = window.matchMedia && window.matchMedia('(max-width:900px)').matches;
+      var small = window.matchMedia && window.matchMedia('(max-width:900px), (prefers-reduced-motion:reduce)').matches;
       if(small){ try{ v.pause(); }catch(e){} } else { var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
     }
     upd(); window.addEventListener('resize', upd, {passive:true});
   })();
 
-  /* ---------- DEMO MODE: lock modules 2–7 ---------- */
+  /* Demo: showcase and selected material from module 1. */
   (function(){
     if(!window.COURSE_DEMO) return;
     var TG='https://t.me/Cold_69';
     var main=document.querySelector('.main');
     if(main){
       var rb=document.createElement('div'); rb.className='demo-ribbon';
-      rb.textContent='Демо-версия. Открыты витрина работ и модуль 1. В полном курсе — 10 модулей, конструктор промптов, все шаблоны и рабочие инструменты.';
+      rb.innerHTML='Демо · Витрина и часть модуля 01 <a href="https://coldinfinity696969-byte.github.io/kurs/">Войти по коду</a>';
       main.insertBefore(rb, main.firstChild);
     }
     // repoint CTA buttons to purchase
@@ -1049,7 +1061,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
       m2:['Структура промпта из пяти частей','Приёмы, которые поднимают качество в разы','Конструктор промптов под любой заказ'],
       m3:['Правки пачкой вместо бесконечной переписки','Словарь: как назвать то, что не нравится','Проверка и починка мобильной версии'],
       m4:['Где легально брать фото и не влететь на штраф','Как готовить картинки, чтобы сайт не тормозил','Что делать, когда фото у клиента нет'],
-      m5:['Публикация за две минуты, без программ','Домены: как устроены и на кого оформлять','Как сделать, чтобы форма реально слала заявки'],
+      m5:['Как опубликовать готовую папку','Домен и передача сайта клиенту','Как проверить доставку заявок'],
       m6:['Когда нужна Тильда, а когда только код','Какой тариф нужен и кто его платит','Где ИИ снимает самую нудную часть сборки'],
       m7:['Что выяснить у клиента до того, как назвать цену','Калькулятор оценки заказа','Границы правок и спокойная сдача'],
       m8:['Семь признаков, по которым сайт палится как сделанный нейросетью','Готовые файлы-правила для своей нейросети','Чек-лист прогона перед сдачей'],
@@ -1105,15 +1117,15 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
   function fallbackCopy(text, cb){
     var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
     document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); cb(); }catch(e){} document.body.removeChild(ta);
+    try{ if(document.execCommand('copy')) cb(); else cb(false); }catch(e){ cb(false); }finally{ ta.remove(); }
   }
   function doCopy(btn, text){
-    var old=btn.textContent;
-    var done=function(){ btn.textContent='Готово'; btn.classList.add('done'); setTimeout(function(){ btn.textContent=old; btn.classList.remove('done'); },1600); };
+    var old=btn.dataset.copyLabel||btn.textContent;btn.dataset.copyLabel=old;
+    var done=function(ok){ clearTimeout(btn._reset);btn.textContent=ok===false?'Выдели текст вручную':'Готово';btn.classList.add('done');btn._reset=setTimeout(function(){btn.textContent=old;btn.classList.remove('done');},1800); };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text,done); }); } else { fallbackCopy(text,done); }
   }
   document.querySelectorAll('.copy').forEach(function(btn){
-    if(btn.id==='pbCopy'||btn.id==='scCopy') return;
+    if(btn.id==='pbCopy'||btn.id==='scCopy'||btn.id==='fmCopy') return;
     btn.addEventListener('click',function(){ var p=btn.closest('.panel'); var pre=p?p.querySelector('.code'):null; if(pre) doCopy(btn,pre.textContent); });
   });
 
@@ -1270,14 +1282,14 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
         name=document.getElementById('fmName'), out=document.getElementById('fmOut'),
         hint=document.getElementById('fmHint');
     var T={
-      local:{h:'Отправляй в тот мессенджер, который указан в карточке. Обязательно приложи ссылку на готовый концепт — без неё это просто спам.',
-        f:function(n,c,nm){ return 'Здравствуйте! Меня зовут ' + nm + ', я делаю сайты.\n\nСмотрел ' + n + ' в городе ' + c + ' и увидел, что сайта нет — заявки идут только через карты и звонки.\n\nСобрал концепт, как это могло бы выглядеть: [ссылка]\n\nЕсли интересно, доработаю под вас. Визитка выходит от 8 000 рублей, срок два-три дня.\nЕсли не интересно, просто скажите, больше не побеспокою.'; }},
-      chat:{h:'Не отправляй это в ответ на чужой вопрос — сначала ответь по делу, а это оставь на случай, когда спросят, чем занимаешься.',
-        f:function(n,c,nm){ return 'Делаю сайты-визитки и лендинги, ' + c + '.\n\nСобираю за два-три дня, показываю до оплаты.\nПримеры работ: [ссылка]\n\nВизитка от 8 000, лендинг от 15 000.\nПишите в личку, отвечаю быстро.'; }},
-      known:{h:'Главное здесь — назвать цену. Бесплатное не ценят и правят бесконечно.',
-        f:function(n,c,nm){ return 'Слушай, я сейчас делаю сайты, уже несколько собрал.\nХочу набить руку на реальном бизнесе.\n\nДавай сделаю сайт для ' + n + '? Возьму по-дружески, тысяч пять вместо обычных пятнадцати.\nПокажу до оплаты. Не понравится — не платишь.'; }},
-      price:{h:'Никогда не называй одну цифру, пока не знаешь объём. Вилка плюс три вопроса — и мяч снова на их стороне.',
-        f:function(n,c,nm){ return 'Зависит от объёма, вилка такая:\n\nвизитка на одну страницу — 8 000–15 000\nлендинг под заявки — 15 000–25 000\nмногостраничник с каталогом — от 25 000\n\nЧтобы назвать точную сумму, нужно знать три вещи:\n1. Сколько страниц или разделов\n2. Тексты и фото дадите готовыми или это на мне\n3. Есть ли каталог и сколько в нём позиций\n\nОтветите — посчитаю сегодня.'; }}
+      local:{h:'Добавь одну деталь из задания клиента и ссылку на подходящий пример.',
+        f:function(n,c,nm){return 'Здравствуйте! Меня зовут '+nm+'. Увидел ваш запрос на сайт. Могу показать, как собрать услуги, цены и запись на одной странице. Есть пример по теме «'+n+'». Куда его удобнее прислать?';}},
+      chat:{h:'Используй этот текст только там, где разрешены предложения услуг.',
+        f:function(n,c,nm){return 'Добрый день! Я '+nm+', делаю сайты для местного бизнеса. Сейчас собираю примеры по теме «'+n+'» для города '+c+'. Могу показать, как выглядит запись с телефона и куда приходит заявка.';}},
+      known:{h:'Обсудите объём работы и цену до начала проекта.',
+        f:function(n,c,nm){return 'Привет! Ты говорил, что нужен сайт. Могу предложить вариант по теме «'+n+'». Что важнее для твоих клиентов сейчас, посмотреть цены или сразу записаться? После этого прикину сроки и стоимость.';}},
+      price:{h:'Здесь учебные суммы. Подставь свои цены, прежде чем ответить.',
+        f:function(n,c,nm){return 'Здравствуйте! Меня зовут '+nm+'. Для проекта «'+n+'» ориентиры такие.\n\nВизитка от 8 000 до 11 000 ₽\nЛендинг от 16 000 до 21 000 ₽\nМногостраничный сайт от 26 000 до 34 000 ₽\nСайт с каталогом от 32 000 до 42 000 ₽\n\nСколько нужно страниц? Есть готовые тексты и фото? Куда должны приходить заявки? После уточнений согласуем итоговую цену.';}}
     };
     function build(){
       var k=ch.value, d=T[k];

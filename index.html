@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сайты через ИИ — курс о сайтах, которые не палятся</title>
-<meta name="description" content="Нейросеть собирает сайты по одному шаблону, и клиент видит это за долю секунды. Курс о том, как чистить за ней руками: 8 модулей, 5 инструментов, файлы правил для твоей нейросети.">
+<title>Сайты через ИИ | Практический курс Никиты Ульянова</title>
+<meta name="description" content="Собери сайт с помощью ИИ, проверь его на телефоне и настрой приём заявок. 10 модулей, 7 инструментов и демо без регистрации.">
 <meta property="og:title" content="Сайты через ИИ">
-<meta property="og:description" content="Курс о том, как собирать сайты нейросетью так, чтобы их не отличали от дизайнерских.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:description" content="От первого задания для ИИ до готового сайта. 10 модулей, тренажёры и примеры работ.">
+<meta property="og:image" content="https://coldinfinity696969-byte.github.io/sayty/img/og.jpg">
 <meta name="theme-color" content="#F2F1ED">
 <script>document.documentElement.className="js";</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312110F'/%3E%3Crect x='4' y='4' width='11' height='24' fill='%23E8171F'/%3E%3Crect x='18' y='4' width='10' height='10' fill='%23F2F1ED'/%3E%3C/svg%3E">
@@ -361,6 +361,23 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
   .sign{grid-template-columns:38px minmax(0,1fr);gap:12px}
   .sign .lk{display:none}
 }
+
+.nav-actions{display:flex;align-items:center;gap:22px;flex-shrink:0}
+.customer-login,.back-in{font-weight:650;color:#191815;text-decoration:underline;text-decoration-color:#ba231c;text-underline-offset:4px}
+.customer-login{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+.back-in{display:inline-block;padding-block:6px}
+.back-in:hover,.customer-login:hover{color:#b61119}
+.hero-note{color:#514e49;line-height:1.55}
+.hero h1{line-height:.98}
+.hero .lede{max-width:36em}
+.hero-vid{margin-inline:0}
+a:focus-visible,button:focus-visible{outline:3px solid #3985c8;outline-offset:4px}
+section[id]{scroll-margin-top:84px}
+@media(max-width:1050px){.nav-l{display:none}.nav-in{justify-content:space-between;gap:8px}.nav-actions{margin-left:auto}}
+@media(max-width:630px){.nav-actions{gap:14px}.nav-in .brand{gap:7px}.nav-in .brand i{display:none}.nav-in .brand b{font-size:14px}.nav-in .btn{font-size:14px;padding:0 13px;height:42px;min-height:42px}.hero{padding-top:36px}.hero .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}.hero-cta .btn{font-size:15px;min-width:0;min-height:50px;height:auto;padding:13px 6px;gap:6px}.hero-cta svg{width:15px}.hero .hero-note{margin-top:14px}.hero .lede{font-size:17px;line-height:1.42}.hero h1{font-size:clamp(24px,7vw,42px);line-height:1.03}.hero-g{gap:20px}}
+@media(max-width:365px){.nav-in .brand b{font-size:12px}.nav-actions{gap:9px}.nav-in .brand svg{width:20px}.hero-cta .btn{font-size:14px}.customer-login{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1!important;transform:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -377,7 +394,7 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
       <a href="#program">Программа</a>
       <a href="#price">Цена</a>
     </nav>
-    <a href="#price" class="btn btn-red btn-sm">Купить</a>
+    <div class="nav-actions"><a class="customer-login" href="https://coldinfinity696969-byte.github.io/kurs/">Войти</a><a href="#price" class="btn btn-red btn-sm">Купить</a></div>
   </div>
 </header>
 
@@ -387,26 +404,26 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
   <div class="wrap">
     <div class="hero-g">
       <div>
-        <span class="mono">Курс о вёрстке через нейросеть</span>
+        <span class="mono">10 модулей с практикой</span>
         <h1>Сайты через ИИ,<br>которые не палятся<br><em>как сделанные ИИ</em></h1>
-        <p class="lede">Нейросеть собирает сайты по одной и той же дизайн-системе. Клиент считывает это за долю секунды и платит как за шаблон. Курс о том, что нужно вычистить руками, чтобы работа стоила денег.</p>
+        <p class="lede">Собери страницу по заданию клиента. На примерах разберём, как заменить шаблонный текст, выбрать фото и сделать так, чтобы заявка дошла до менеджера.</p>
         <div class="hero-cta">
           <a href="#price" class="btn btn-red">Купить курс
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6 19 12l-6.5 6"></path></svg>
           </a>
           <a href="demo/" class="btn btn-ln">Открыть демо</a>
         </div>
-        <p class="hero-note">Демо без пароля и оплаты: витрина работ и первый модуль целиком.</p>
+        <p class="hero-note">В демо есть витрина и часть первого модуля.<br><a class="back-in" href="https://coldinfinity696969-byte.github.io/kurs/">Уже есть код? Войти в курс</a></p>
       </div>
       <figure class="hero-vid rv">
         <video src="img/hero-wide.mp4" autoplay muted loop playsinline poster="img/hero-wide.jpg"></video>
-        <figcaption>Восемь модулей / от нуля до оплаченного заказа</figcaption>
+        <figcaption>10 модулей / от первого запроса до сдачи сайта</figcaption>
       </figure>
     </div>
     <div class="facts">
       <div><b>10</b><i>модулей с заданиями</i></div>
       <div><b class="r">7</b><i>рабочих инструментов внутри курса</i></div>
-      <div><b>5</b><i>файлов правил для твоей нейросети</i></div>
+      <div><b>5</b><i>файлов для работы над сайтом</i></div>
       <div><b>0</b><i>строк кода, которые пишешь ты</i></div>
     </div>
   </div>
@@ -416,8 +433,8 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
   <div class="wrap">
     <div class="rule rv"><span class="mono">01 / Разница</span><span class="ln"></span><span class="mono">потяни ползунок</span></div>
     <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
-      <div class="t"><h2>Один и тот же сайт.<br>Слева ИИ, справа руки.</h2></div>
-      <p>Ни одно слово в тексте не поменялось. Поменялись только те вещи, из-за которых первый вариант выглядит на пять тысяч, а второй — на пятьдесят.</p>
+      <div class="t"><h2>Один сайт<br>до и после правок</h2></div>
+      <p>Передвинь разделитель и сравни заголовок, фотографию и кнопку. Посмотри, что первым замечаешь в каждом варианте.</p>
     </div>
 
     <div class="cmp" id="cmp">
@@ -558,15 +575,15 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
   <div class="wrap">
     <div class="rule rv"><span class="mono">05 / Программа</span><span class="ln"></span><span class="mono">10 модулей, 10 заданий</span></div>
     <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
-      <div class="t"><h2>От нуля до первого<br>оплаченного заказа</h2></div>
-      <p>После каждого модуля задание. Присылаешь работу — разбираем, что поправить. Восемь заданий складываются в портфолио.</p>
+      <div class="t"><h2>От первого запроса<br>до сдачи сайта</h2></div>
+      <p>В конце каждого модуля есть задание. На тарифе с разбором я проверю все десять работ и подскажу, что поправить.</p>
     </div>
     <div class="mods">
       <div class="mod rv"><div class="n">01</div><h4>Как ИИ делает сайты</h4><p>Что нейросеть умеет на самом деле и когда выбирать код, а когда конструктор.</p></div>
       <div class="mod rv"><div class="n">02</div><h4>Как ставить задачу</h4><p>Структура промпта из пяти частей и конструктор промптов под любой заказ.</p></div>
       <div class="mod rv"><div class="n">03</div><h4>Правки и адаптив</h4><p>Править пачкой вместо переписки, словарь формулировок, починка мобильной.</p></div>
       <div class="mod rv"><div class="n">04</div><h4>Картинки и фото</h4><p>Где легально брать, как готовить и что делать, когда фото у клиента нет.</p></div>
-      <div class="mod rv"><div class="n">05</div><h4>Публикация</h4><p>Выложить за две минуты, разобраться с доменом, заставить форму слать заявки.</p></div>
+      <div class="mod rv"><div class="n">05</div><h4>Публикация</h4><p>Разместить сайт, подключить домен и проверить, куда приходят заявки.</p></div>
       <div class="mod rv"><div class="n">06</div><h4>Тильда через ИИ</h4><p>Когда нужен конструктор, какой тариф и кто его платит.</p></div>
       <div class="mod rv"><div class="n">07</div><h4>Реальный заказ</h4><p>Что выяснить до цены, калькулятор оценки, границы правок.</p></div>
       <div class="mod hot rv"><div class="n">08</div><h4>Убить нейрослоп</h4><p>Семь признаков, стенд с живыми примерами и файлы правил. Главный модуль.</p></div>
@@ -580,8 +597,8 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
   <div class="wrap">
     <div class="rule rv"><span class="mono">06 / Инструменты, а не теория</span><span class="ln"></span><span class="mono">один файл открыт</span></div>
     <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
-      <div class="t"><h2>Пять файлов, которые<br>кидаешь своей нейросети</h2></div>
-      <p>Не конспект. Прикрепляешь файл к чату — и нейросеть собирает по правилам. В Cursor или Claude Code кладёшь в папку проекта, применяются сами.</p>
+      <div class="t"><h2>Пять файлов<br>для работы над сайтом</h2></div>
+      <p>В комплекте два набора правил, чек-лист, шаблон задания и шпаргалка в PDF. Начни с бесплатного чек-листа. Прикрепи его к чату вместе со своей страницей и попроси показать места, которые стоит переделать.</p>
     </div>
     <div class="files">
       <a class="file rv" href="files/chek-list-7-priznakov.md" download>
@@ -593,7 +610,7 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
       </a>
       <div class="file lock rv">
         <span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="1.6"></rect><path d="M8.2 10.5V7.9a3.8 3.8 0 0 1 7.6 0v2.6"></path></svg></span>
-        <span class="t"><b>Правила: сайт без ИИ-слопа</b>Инструкция для нейросети на 150 строк: жёсткие запреты, обязательные требования, где ломается вёрстка, самопроверка перед сдачей.</span>
+        <span class="t"><b>Правила: сайт без ИИ-слопа</b>Как задать шрифты, отступы и работу с фотографиями. В конце есть проверка перед сдачей.</span>
         <span class="act">В курсе</span>
       </div>
       <div class="file lock rv">
@@ -673,9 +690,9 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
         <div class="cond">Доступ навсегда</div>
         <div class="pr">4 900 ₽</div>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Восемь модулей целиком</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Пять рабочих инструментов</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Пять файлов правил для нейросети</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Все десять модулей</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Семь рабочих инструментов</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Четыре файла с правилами, чек-листом и шаблоном</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>PDF-шпаргалка на восемь страниц</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>Все будущие обновления</li>
         </ul>
@@ -731,15 +748,15 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
       <div class="q"><button type="button">Нужно ли уметь программировать?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
         <div class="a"><p>Нет. Ни строчки кода ты не пишешь — его пишет нейросеть. Твоя работа: поставить задачу, посмотреть результат, сказать, что поправить, и принять работу. Курс про эти четыре шага.</p></div></div>
       <div class="q"><button type="button">Какая нейросеть нужна и сколько она стоит?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
-        <div class="a"><p>Метод работает в любой: Claude, ChatGPT, DeepSeek, GigaChat. В курсе показываю на Claude, потому что он лучше держит длинную вёрстку, и разбираю, как оплатить подписку из России. На бесплатных тарифах тоже получается, просто дольше.</p></div></div>
+        <div class="a"><p>Для первого задания подойдёт доступный тебе чат, который умеет писать HTML. В примерах я работаю с Claude. Покупать подписку заранее не нужно. Если захочешь работать прямо с папкой сайта, проверь доступность инструмента и стоимость подходящего тарифа в своём регионе.</p></div></div>
       <div class="q"><button type="button">Сколько времени занимает один сайт?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
-        <div class="a"><p>Первый — день или два, пока привыкаешь. Дальше лендинг собирается за вечер, если у клиента есть тексты и фото. Больше всего времени уходит не на сборку, а на выяснение задачи и вычитку.</p></div></div>
+        <div class="a"><p>Начни с одной страницы. Если тексты и фото уже собраны, можно сразу заняться вёрсткой. На согласование, мобильную версию и проверку формы оставь отдельное время.</p></div></div>
       <div class="q"><button type="button">Курс обновляется? Нейросети меняются каждый месяц<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
-        <div class="a"><p>Да, и обновления входят в цену. Восьмой модуль про нейрослоп появился уже после первой версии. Метод при этом от модели почти не зависит: признаки шаблонности одинаковы у всех, потому что учились они на одном и том же.</p></div></div>
+        <div class="a"><p>Да, обновления входят в стоимость. Открой курс по своей ссылке и обнови страницу. Если браузер снова попросит код, введи тот, который получил при покупке.</p></div></div>
       <div class="q"><button type="button">Как получить доступ после оплаты?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
-        <div class="a"><p>Пишешь в телеграм, я присылаю реквизиты, после перевода — ссылку и пароль. В течение дня, обычно быстрее. Курс открывается в браузере, ничего скачивать не надо, работает и с телефона.</p></div></div>
+        <div class="a"><p>Выбери тариф и напиши мне в Telegram. После перевода в течение дня пришлю ссылку и код. <a class="back-in" href="https://coldinfinity696969-byte.github.io/kurs/">Открыть курс</a> можно на компьютере и телефоне. На новом устройстве понадобится тот же код.</p></div></div>
       <div class="q"><button type="button">А если не понравится?<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span></button>
-        <div class="a"><p>Сначала открой демо — там витрина работ и первый модуль целиком, без оплаты и пароля. Если купил и после первого модуля решил, что не твоё — верну деньги без разбирательств.</p></div></div>
+        <div class="a"><p>Сначала посмотри демо. Там открыты витрина, песочница и часть первого модуля. Если после покупки пройдёшь первый модуль и поймёшь, что курс тебе не подходит, верну деньги.</p></div></div>
     </div>
   </div>
 </section>
@@ -773,12 +790,12 @@ footer{background:var(--ink);color:#75716A;border-top:1px solid #26241F;padding:
     <div class="rv">
       <span class="mono">Начать</span>
       <h2 style="margin:20px 0 0">Посмотри демо,<br>потом решай</h2>
-      <p class="lede" style="margin-top:22px">Первый модуль и витрина работ открыты бесплатно, без пароля и регистрации.</p>
+      <p class="lede" style="margin-top:22px">Попробуй изменить сайт в песочнице. Витрина и часть первого модуля доступны без кода и регистрации.</p>
       <div class="final-cta">
         <a href="demo/" class="btn btn-red">Открыть демо
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6 19 12l-6.5 6"></path></svg>
         </a>
-        <a href="#" class="btn btn-ln" data-tg>Написать в телеграм</a>
+        <a href="https://t.me/Cold_69" class="btn btn-ln" data-tg>Написать в телеграм</a>
       </div>
     </div>
     <div class="rv"><img src="img/laptop.jpg" alt="Курс открыт в браузере" loading="lazy"></div>
@@ -817,7 +834,7 @@ var CFG = {
       var link = (name.indexOf('разбор')>-1 ? CFG.payPro : CFG.payCourse);
       if(link){ window.open(link,'_blank','noopener'); return; }
       var text='Здравствуйте! Хочу купить курс «Сайты через ИИ».\nВариант: '+name+' — '+price+' руб.\nПришлите, пожалуйста, реквизиты.';
-      if(navigator.clipboard){ try{ navigator.clipboard.writeText(text); }catch(e){} }
+            // Telegram opens a draft. Leave the visitor’s clipboard untouched.
       window.open('https://t.me/'+CFG.tg+'?text='+encodeURIComponent(text),'_blank','noopener');
     });
   });
@@ -913,10 +930,10 @@ var CFG = {
 
   /* ---------- FAQ ---------- */
   $$('#faq .q button').forEach(function(b){
-    b.addEventListener('click',function(){
+    b.setAttribute('aria-expanded','false'); b.addEventListener('click',function(){
       var q=b.parentNode, was=q.classList.contains('open');
       $$('#faq .q').forEach(function(x){ x.classList.remove('open'); });
-      if(!was) q.classList.add('open');
+      if(!was) q.classList.add('open'); $$('#faq .q').forEach(function(x){x.querySelector('button').setAttribute('aria-expanded',String(x.classList.contains('open')));});
     });
   });
 
