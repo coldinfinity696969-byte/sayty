@@ -378,6 +378,16 @@ section[id]{scroll-margin-top:84px}
 @media(max-width:365px){.nav-in .brand b{font-size:12px}.nav-actions{gap:9px}.nav-in .brand svg{width:20px}.hero-cta .btn{font-size:14px}.customer-login{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1!important;transform:none!important;transition:none!important}}
 
+#cases .shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px);margin-top:32px}
+#cases .shot{display:flex;flex-direction:column;border:0;background:none;color:var(--ink)}
+#cases .shot img{aspect-ratio:16/9;height:auto;display:block}
+#cases .cp{padding:16px 0 18px;font-size:16px;line-height:1.35;max-width:32ch}
+#cases .cp b{font-size:clamp(22px,1.9vw,29px);letter-spacing:-.04em;margin-bottom:6px}
+#cases .goCase{display:flex;justify-content:space-between;margin-top:auto;border-top:1px solid var(--line);font-size:15px;font-weight:600}
+.goCase a{display:block;padding:12px 0}.goCase a:first-child{color:#c81319}#cases a:hover{text-decoration:underline}
+.actual img{width:100%;height:auto}.cmp-stage{aspect-ratio:16/9}
+@media(max-width:980px){#cases .shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#cases .shots{grid-template-columns:1fr}.cmp-stage{aspect-ratio:4/5}.actual img{height:100%;object-fit:cover;object-position:top}.cmp-tag{font-size:10px}.actual{display:block;height:100%}}
 </style>
 </head>
 <body>
@@ -389,7 +399,7 @@ section[id]{scroll-margin-top:84px}
       <span><b>Сайты через ИИ</b><i>практический курс</i></span>
     </a>
     <nav class="nav-l">
-      <a href="#compare">Сравнить</a>
+      <a href="#cases">Работы</a>
       <a href="#game">Игра</a>
       <a href="#program">Программа</a>
       <a href="#price">Цена</a>
@@ -406,14 +416,14 @@ section[id]{scroll-margin-top:84px}
       <div>
         <span class="mono">10 модулей с практикой</span>
         <h1>Сайты через ИИ,<br>которые не палятся<br><em>как сделанные ИИ</em></h1>
-        <p class="lede">Собери страницу по заданию клиента. На примерах разберём, как заменить шаблонный текст, выбрать фото и сделать так, чтобы заявка дошла до менеджера.</p>
+        <p class="lede">Разберём шесть моих сайтов. Покажу, как поставить задачу ИИ, выбрать кадр и довести страницу до рабочей заявки. Начнём с фото, а потом разберём видео и 3D.</p>
         <div class="hero-cta">
           <a href="#price" class="btn btn-red">Купить курс
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6 19 12l-6.5 6"></path></svg>
           </a>
           <a href="demo/" class="btn btn-ln">Открыть демо</a>
         </div>
-        <p class="hero-note">В демо есть витрина и часть первого модуля.<br><a class="back-in" href="https://coldinfinity696969-byte.github.io/kurs/">Уже есть код? Войти в курс</a></p>
+        <p class="hero-note"><a class="back-in" href="#cases">Посмотреть шесть моих сайтов ↓</a><br><a class="back-in" href="https://coldinfinity696969-byte.github.io/kurs/">Уже есть код? Войти в курс</a></p>
       </div>
       <figure class="hero-vid rv">
         <video src="img/hero-wide.mp4" autoplay muted loop playsinline poster="img/hero-wide.jpg"></video>
@@ -433,28 +443,14 @@ section[id]{scroll-margin-top:84px}
   <div class="wrap">
     <div class="rule rv"><span class="mono">01 / Разница</span><span class="ln"></span><span class="mono">потяни ползунок</span></div>
     <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
-      <div class="t"><h2>Один сайт<br>до и после правок</h2></div>
+      <div class="t"><h2>Шаблон и мой<br>сайт «СтеклА»</h2></div>
       <p>Передвинь разделитель и сравни заголовок, фотографию и кнопку. Посмотри, что первым замечаешь в каждом варианте.</p>
     </div>
 
     <div class="cmp" id="cmp">
       <div class="cmp-stage">
         <div class="cmp-l">
-          <div class="ms good">
-            <div class="ms-bar"><span class="ms-lg">СтеклА</span><span class="ms-nv"><span>Работы</span><span>Цены</span><span>Контакты</span></span><span class="ms-cta">Замер</span></div>
-            <div class="ms-hero">
-              <span class="ms-eye">Каркасы и перегородки</span>
-              <span class="ms-h">Стеклянные<br>конструкции<br>под ключ</span>
-              <span class="ms-btn">Рассчитать проект<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6 19 12l-6.5 6"></path></svg></span>
-            </div>
-            <div class="ms-row">
-              <span class="ms-c">Замер<span>Приедем и снимем размеры</span></span>
-              <span class="ms-c">Монтаж<span>Своя бригада, без подрядчиков</span></span>
-              <span class="ms-c">Гарантия<span>Два года по договору</span></span>
-            </div>
-            <div class="ms-st"><span><b>2017</b>год основания</span><span><b>3 дня</b>срок замера</span><span><b>2 года</b>гарантия</span></div>
-          </div>
-        </div>
+          <picture class="actual"><source media="(max-width:620px)" srcset="img/web-steklo-m.webp"><img src="img/web-steklo-d.webp" loading="lazy" alt="СтеклА. Первый экран с фотографией душевой перегородки"></picture></div>
         <div class="cmp-l cmp-top">
           <div class="ms bad">
             <div class="ms-bar"><span class="ms-lg">СтеклА</span><span class="ms-nv"><span>Работы</span><span>Цены</span><span>Контакты</span></span><span class="ms-cta">Замер</span></div>
@@ -471,8 +467,8 @@ section[id]{scroll-margin-top:84px}
             <div class="ms-st"><span><b>24/7</b>поддержка</span><span><b>4.9</b>рейтинг</span><span><b>1000+</b>клиентов</span></div>
           </div>
         </div>
-        <span class="cmp-tag l">Нейросеть</span>
-        <span class="cmp-tag r">После чистки</span>
+        <span class="cmp-tag l">Учебный шаблон</span>
+        <span class="cmp-tag r">Мой сайт</span>
         <div class="cmp-hd"></div>
         <button class="cmp-kn" id="cmpKn" type="button" role="slider" aria-label="Сравнение до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3.5 12 9 18"></path><path d="M15 6l5.5 6L15 18"></path></svg>
@@ -481,7 +477,7 @@ section[id]{scroll-margin-top:84px}
     </div>
     <div class="cmp-hint rv">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 3.5 12 9 18"></path><path d="M15 6l5.5 6L15 18"></path></svg>
-      <span class="note">Тяни ползунок или жми стрелки на клавиатуре. Разбор каждого отличия — в восьмом модуле.</span>
+      <span class="note">Тяни ползунок или жми стрелки на клавиатуре. Справа мой проект, слева учебный пример для сравнения.</span>
     </div>
   </div>
 </section>
@@ -555,22 +551,19 @@ section[id]{scroll-margin-top:84px}
   </div>
 </section>
 
-<section class="sec" style="background:var(--paper-2)">
+<section class="sec" id="cases" style="background:var(--paper-2)">
   <div class="wrap">
-    <div class="rule rv"><span class="mono">04 / Витрина</span><span class="ln"></span><span class="mono">внутри курса прокручиваются целиком</span></div>
-    <div class="head head-sp rv" style="margin-bottom:clamp(26px,3.4vw,44px)">
-      <div class="t"><h2>Что получается на выходе</h2></div>
-      <p>Четыре сайта в разных нишах, собранные по методу из курса. Внутри они живые: видно устройство каждого блока.</p>
-    </div>
-    <div class="shots">
-      <div class="shot rv"><img src="img/site-cafe.jpg" alt="Сайт спешелти-кофейни" loading="lazy"><div class="cp"><b>Тёплый угол</b><i>кофейня</i></div></div>
-      <div class="shot rv"><img src="img/site-barber.jpg" alt="Сайт барбершопа" loading="lazy"><div class="cp"><b>Барбершоп</b><i>запись на стрижку</i></div></div>
-      <div class="shot rv"><img src="img/site-house.jpg" alt="Сайт строительной компании" loading="lazy"><div class="cp"><b>Дома под ключ</b><i>строительство</i></div></div>
-      <div class="shot rv"><img src="img/site-jewelry.jpg" alt="Сайт ювелирной мастерской" loading="lazy"><div class="cp"><b>Мастерская</b><i>украшения</i></div></div>
-    </div>
+    <div class="rule rv"><span class="mono">04 / Мои работы</span><span class="ln"></span><span class="mono">6 сайтов</span></div>
+    <div class="head head-sp rv"><div class="t"><h2>Как я собирал<br>эти сайты</h2></div>
+      <p>Покрути коврик, загляни в «Гастротеку» или собери дом прокруткой. В демо можно сравнить экраны и посмотреть, с чего начать свою версию.</p></div>
+    <div class="shots"><article class="shot rv"><a class="example" href="demo/?case=dom#showcase"><img src="img/web-dom-d4.webp" alt="Тёплый бор" width="1440" height="810" loading="lazy"><div class="cp"><b>Тёплый бор</b><span>Как собрать дом при прокрутке</span></div></a><div class="goCase"><a href="demo/?case=dom#showcase">Разобрать</a><a href="https://coldinfinity696969-byte.github.io/dom-3d/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div></article>
+<article class="shot rv"><a class="example" href="demo/?case=gastro#showcase"><img src="img/web-gastro-d3.webp" alt="Гастротека" width="1440" height="810" loading="lazy"><div class="cp"><b>Гастротека</b><span>Как провести гостя от истории дома к столику</span></div></a><div class="goCase"><a href="demo/?case=gastro#showcase">Разобрать</a><a href="https://coldinfinity696969-byte.github.io/gastroteka/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div></article>
+<article class="shot rv"><a class="example" href="demo/?case=osminog#showcase"><img src="img/web-osminog-d.webp" alt="OSMINOG" width="1440" height="810" loading="lazy"><div class="cp"><b>OSMINOG</b><span>Как поставить видео рядом с заголовком</span></div></a><div class="goCase"><a href="demo/?case=osminog#showcase">Разобрать</a><a href="https://coldinfinity696969-byte.github.io/osminog/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div></article>
+<article class="shot rv"><a class="example" href="demo/?case=phytoclone#showcase"><img src="img/web-phytoclone-d.webp" alt="PhytoClone" width="1440" height="810" loading="lazy"><div class="cp"><b>PhytoClone</b><span>Как сразу показать, что продаёт лаборатория</span></div></a><div class="goCase"><a href="demo/?case=phytoclone#showcase">Разобрать</a><a href="https://coldinfinity696969-byte.github.io/phytoclone/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div></article>
+<article class="shot rv"><a class="example" href="demo/?case=olga#showcase"><img src="img/web-olga-d.webp" alt="Ольга Калинкина" width="1440" height="810" loading="lazy"><div class="cp"><b>Ольга Калинкина</b><span>Как сделать имя главным элементом афиши</span></div></a><div class="goCase"><a href="demo/?case=olga#showcase">Разобрать</a><a href="https://coldinfinity696969-byte.github.io/olga-kalinkina/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div></article>
+<article class="shot rv"><a class="example" href="demo/?case=kovriki#showcase"><img src="img/web-kovriki-d.webp" alt="3D-коврик" width="1440" height="810" loading="lazy"><div class="cp"><b>3D-коврик</b><span>Как показать на экране фактуру ворса</span></div></a><div class="goCase"><a href="demo/?case=kovriki#showcase">Разобрать</a><a href="https://coldinfinity696969-byte.github.io/kovriki-3d/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a></div></article></div>
   </div>
 </section>
-
 <section class="sec" id="program">
   <div class="wrap">
     <div class="rule rv"><span class="mono">05 / Программа</span><span class="ln"></span><span class="mono">10 модулей, 10 заданий</span></div>
@@ -640,7 +633,7 @@ section[id]{scroll-margin-top:84px}
       <div class="rv">
         <h2 style="margin-bottom:26px">Семь инструментов,<br>а не пять часов видео</h2>
         <div class="tool"><span class="n">01</span><div><b>Конструктор промптов</b><span>Выбираешь нишу, тип сайта и блоки — получаешь готовую задачу, остаётся скопировать.</span></div></div>
-        <div class="tool"><span class="n">02</span><div><b>Песочница правок</b><span>Тренажёр формулировок: пробуешь сказать, что не нравится, и сразу видишь результат.</span></div></div>
+        <div class="tool"><span class="n">02</span><div><b>Песочница правок</b><span>Переключаешь сцены «Тёплого бора» и проверяешь, как меняется композиция на телефоне.</span></div></div>
         <div class="tool"><span class="n">03</span><div><b>Чек-лист приёмки</b><span>Восемь пунктов перед сдачей клиенту: ссылки, форма, телефон, тексты, вес картинок.</span></div></div>
         <div class="tool"><span class="n">04</span><div><b>Чек-лист анти-слопа</b><span>Двенадцать пунктов из восьмого модуля. Прогоняешь сайт и видишь, где он палится.</span></div></div>
         <div class="tool"><span class="n">05</span><div><b>Калькулятор оценки заказа</b><span>Тип сайта, каталог, контент, сроки — на выходе разумная вилка цены.</span></div></div>
@@ -648,8 +641,8 @@ section[id]{scroll-margin-top:84px}
         <div class="tool"><span class="n">07</span><div><b>Тест текста на подстановку</b><span>Вставляешь текст со своего сайта — находит пустые фразы и говорит, чем заменить.</span></div></div>
       </div>
       <div class="tools-pic rv">
-        <img src="img/shot-prompt.jpg" alt="Конструктор промптов в курсе" loading="lazy">
-        <img src="img/shot-site.jpg" alt="Собранный сайт из курса" loading="lazy">
+        <img src="img/web-dom-d2.webp" alt="Каркас дома в проекте «Тёплый бор»" loading="lazy">
+        <img src="img/web-dom-d3.webp" alt="Следующий этап. Разбор стены на слои" loading="lazy">
       </div>
     </div>
   </div>
@@ -790,7 +783,7 @@ section[id]{scroll-margin-top:84px}
     <div class="rv">
       <span class="mono">Начать</span>
       <h2 style="margin:20px 0 0">Посмотри демо,<br>потом решай</h2>
-      <p class="lede" style="margin-top:22px">Попробуй изменить сайт в песочнице. Витрина и часть первого модуля доступны без кода и регистрации.</p>
+      <p class="lede" style="margin-top:22px">Попробуй изменить сайт в песочнице. Шесть разборов и часть первого модуля доступны без кода и регистрации.</p>
       <div class="final-cta">
         <a href="demo/" class="btn btn-red">Открыть демо
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"></path><path d="M12.5 6 19 12l-6.5 6"></path></svg>
